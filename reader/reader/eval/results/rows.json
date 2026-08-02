@@ -1,0 +1,592 @@
+[
+  {
+    "qid": "q01",
+    "category": "symbol_lookup",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "3gpp/tests/synthetic/iter_32.md"
+    ],
+    "latency_ms": 41,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 0.0,
+    "r_at_5": 0.0,
+    "mrr": 0.0,
+    "phrase_grounding": 0.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q01",
+    "category": "symbol_lookup",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "3gpp/tests/synthetic/iter_32.md",
+      "3gpp/docs/plan/sections/section_08_media.md",
+      "reader/scripts/reader-ingest.py",
+      "3gpp/SKILL.md",
+      "graphify/SKILL.md"
+    ],
+    "latency_ms": 33,
+    "p_at_1": 0.0,
+    "p_at_5": 0.2,
+    "r_at_1": 0.0,
+    "r_at_5": 1.0,
+    "mrr": 0.3333333333333333,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q01",
+    "category": "symbol_lookup",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "reader/design-reader-v3.md",
+      "reader/scripts/reader-ingest.py",
+      "knowledge/SKILL.md",
+      "3gpp/docs/plan/sections/section_08_media.md",
+      "reader/SKILL.md"
+    ],
+    "latency_ms": 1,
+    "p_at_1": 0.0,
+    "p_at_5": 0.2,
+    "r_at_1": 0.0,
+    "r_at_5": 1.0,
+    "mrr": 0.5,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q02",
+    "category": "behavior",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "xl1ai/utility/utility.py"
+    ],
+    "latency_ms": 36,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 0.0,
+    "r_at_5": 0.0,
+    "mrr": 0.0,
+    "phrase_grounding": 0.25,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q02",
+    "category": "behavior",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "xl1ai/utility/utility.py",
+      "3gpp/tests/synthetic/iter_31.md",
+      "3gpp/tests/synthetic/iter_40.md",
+      "3gpp/docs/plan/sections/section_04_endor.md",
+      "brainstorm/SKILL.md"
+    ],
+    "latency_ms": 28,
+    "p_at_1": 0.0,
+    "p_at_5": 0.2,
+    "r_at_1": 0.0,
+    "r_at_5": 1.0,
+    "mrr": 0.2,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q02",
+    "category": "behavior",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "brainstorm/SKILL.md",
+      "weekly-update/SKILL.md",
+      "spawn-team/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1 2/SKILL.md"
+    ],
+    "latency_ms": 0,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q03",
+    "category": "behavior",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "3gpp/SKILL.md"
+    ],
+    "latency_ms": 23,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 0.0,
+    "r_at_5": 0.0,
+    "mrr": 0.0,
+    "phrase_grounding": 0.25,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q03",
+    "category": "behavior",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "3gpp/SKILL.md",
+      "knowledge/SKILL.md",
+      "graphify/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1 2/SKILL.md"
+    ],
+    "latency_ms": 25,
+    "p_at_1": 0.0,
+    "p_at_5": 0.2,
+    "r_at_1": 0.0,
+    "r_at_5": 1.0,
+    "mrr": 0.5,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q03",
+    "category": "behavior",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "knowledge/SKILL.md",
+      "graphify/SKILL.md",
+      "reader/scripts/reader-ingest.py",
+      "3gpp/dist/output/3gpp_skill_v1/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1 2/SKILL.md"
+    ],
+    "latency_ms": 1,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q04",
+    "category": "architectural",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "3gpp/SKILL.md"
+    ],
+    "latency_ms": 34,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q04",
+    "category": "architectural",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "3gpp/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1 2/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1/SKILL.md",
+      "3gpp/tests/synthetic/iter_37.md",
+      "3gpp/scripts/retrieval/router.py"
+    ],
+    "latency_ms": 37,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q04",
+    "category": "architectural",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "3gpp/docs/plan/RAG_v2_Implementation_Plan.md",
+      "3gpp/mcp/DESIGN.md",
+      "3gpp/docs/plan/Architecture_Deep_Dive.md",
+      "3gpp/docs/plan/sections/section_02_ingestion.md",
+      "3gpp/docs/plan/sections/section_03_router.md"
+    ],
+    "latency_ms": 1,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 0.0,
+    "r_at_5": 0.0,
+    "mrr": 0.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q05",
+    "category": "architectural",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "gauntlet/SKILL.md"
+    ],
+    "latency_ms": 25,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q05",
+    "category": "architectural",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "gauntlet/SKILL.md",
+      "3gpp/tests/synthetic/iter_32.md",
+      "3gpp/tests/synthetic/iter_37.md",
+      "3gpp/docs/plan/sections/section_07_synthesis.md",
+      "3gpp/SKILL.md"
+    ],
+    "latency_ms": 32,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q05",
+    "category": "architectural",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "gauntlet/SKILL.md",
+      "3gpp/docs/plan/sections/section_07_synthesis.md",
+      "3gpp/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1 2/SKILL.md"
+    ],
+    "latency_ms": 1,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q06",
+    "category": "behavior",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "levelup/SKILL.md"
+    ],
+    "latency_ms": 29,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 0.0,
+    "r_at_5": 0.0,
+    "mrr": 0.0,
+    "phrase_grounding": 0.6666666666666666,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q06",
+    "category": "behavior",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "levelup/SKILL.md",
+      "brainstorm/SKILL.md",
+      "xl1ai/context/00_CRITICAL_INSTRUCTIONS.md",
+      "prompt/SKILL.md",
+      "ui/SKILL.md"
+    ],
+    "latency_ms": 33,
+    "p_at_1": 0.0,
+    "p_at_5": 0.2,
+    "r_at_1": 0.0,
+    "r_at_5": 1.0,
+    "mrr": 0.5,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q06",
+    "category": "behavior",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "brainstorm/SKILL.md",
+      "spawn-team/SKILL.md",
+      "weekly-update/SKILL.md",
+      "xl1ai/memory/user_harshkashyap.md",
+      "humanizer/SKILL.md"
+    ],
+    "latency_ms": 1,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q07",
+    "category": "behavior",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "xl1ai/utility/utility.py"
+    ],
+    "latency_ms": 28,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 0.0,
+    "r_at_5": 0.0,
+    "mrr": 0.0,
+    "phrase_grounding": 0.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q07",
+    "category": "behavior",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "xl1ai/utility/utility.py",
+      "reader/design-reader-v3.md",
+      "3gpp/scripts/ingestion/chunker.py",
+      "graphify/SKILL.md",
+      "3gpp/docs/plan/sections/section_02_ingestion.md"
+    ],
+    "latency_ms": 31,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 0.0,
+    "r_at_5": 0.0,
+    "mrr": 0.0,
+    "phrase_grounding": 0.5,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q07",
+    "category": "behavior",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "reader/SKILL.md",
+      "3gpp/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1 2/SKILL.md",
+      "reader/design-reader-v3.md"
+    ],
+    "latency_ms": 1,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q08",
+    "category": "symbol_lookup",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "graphify/SKILL.md"
+    ],
+    "latency_ms": 29,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 0.0,
+    "r_at_5": 0.0,
+    "mrr": 0.0,
+    "phrase_grounding": 0.4,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q08",
+    "category": "symbol_lookup",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "graphify/SKILL.md",
+      "xl1ai/utility/utility.py",
+      "knowledge/SKILL.md",
+      "reader/design-reader-v3.md",
+      "3gpp/SKILL.md"
+    ],
+    "latency_ms": 23,
+    "p_at_1": 0.0,
+    "p_at_5": 0.2,
+    "r_at_1": 0.0,
+    "r_at_5": 1.0,
+    "mrr": 0.3333333333333333,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q08",
+    "category": "symbol_lookup",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "knowledge/SKILL.md",
+      "reader/design-reader-v3.md",
+      "3gpp/data/nr/processed/38-101-1_sAnnexes_processed.md",
+      "3gpp/HANDOFF.md",
+      "3gpp/data/nr/processed/38-212_processed.md"
+    ],
+    "latency_ms": 1,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q09",
+    "category": "behavior",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "reader/SKILL.md"
+    ],
+    "latency_ms": 24,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q09",
+    "category": "behavior",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "reader/SKILL.md",
+      "reader/design-reader-v3.md",
+      "3gpp/SKILL.md",
+      "3gpp/docs/plan/sections/section_04_endor.md",
+      "xl1ai/utility/utility.py"
+    ],
+    "latency_ms": 26,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q09",
+    "category": "behavior",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "reader/SKILL.md",
+      "reader/design-reader-v3.md",
+      "3gpp/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1/SKILL.md",
+      "3gpp/dist/output/3gpp_skill_v1 2/SKILL.md"
+    ],
+    "latency_ms": 1,
+    "p_at_1": 1.0,
+    "p_at_5": 0.2,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": false
+  },
+  {
+    "qid": "q10",
+    "category": "negative",
+    "condition": "A_rg_top1",
+    "retrieved": [
+      "3gpp/docs/plan/sections/section_07_synthesis.md"
+    ],
+    "latency_ms": 24,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": true
+  },
+  {
+    "qid": "q10",
+    "category": "negative",
+    "condition": "B_rg_top5",
+    "retrieved": [
+      "3gpp/docs/plan/sections/section_07_synthesis.md",
+      "reader/design-reader-v3.md",
+      "reader/eval/results/report.md",
+      "3gpp/docs/plan/sections/section_09_cli_eval.md",
+      "3gpp/docs/plan/RAG_v2_Implementation_Plan.md"
+    ],
+    "latency_ms": 35,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": true
+  },
+  {
+    "qid": "q10",
+    "category": "negative",
+    "condition": "C_bm25_top5",
+    "retrieved": [
+      "3gpp/data/nr/processed/33-501_processed.md",
+      "3gpp/data/nr/processed/38-300_processed.md",
+      "clean-slop/SKILL.md",
+      "3gpp/data/nr/processed/23-501_processed.md",
+      "3gpp/data/nr/processed/38-201_processed.md"
+    ],
+    "latency_ms": 0,
+    "p_at_1": 0.0,
+    "p_at_5": 0.0,
+    "r_at_1": 1.0,
+    "r_at_5": 1.0,
+    "mrr": 1.0,
+    "phrase_grounding": 1.0,
+    "coverage": 1.0,
+    "is_negative": true
+  }
+]

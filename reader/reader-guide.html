@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>/reader — Usage Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-scale: 1;
+  --navy: #0F1B2D;
+  --navy2: #1E2F47;
+  --purple: #6B21F8;
+  --purple-light: #8B5CF6;
+  --purple-faint: #F5F0FF;
+  --blue: #2563EB;
+  --teal: #0891B2;
+  --green: #059669;
+  --pink: #EC4899;
+  --text: #1E293B;
+  --muted: #64748B;
+  --border: #E2E8F0;
+  --bg: #FAFBFF;
+  --card: #FFFFFF;
+  --code-bg: #F5F0FF;
+  --code-text: #5B21B6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  font-family: 'Outfit', -apple-system, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(160deg, #0F1B2D 0%, #1a1060 50%, #0F1B2D 100%);
+  padding: 80px 40px 90px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; opacity: 0.35;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(107,33,248,0.3);
+  border: 1px solid rgba(139,92,246,0.5);
+  border-radius: 100px;
+  padding: 6px 18px;
+  font-size: calc(11px * var(--font-scale));
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #C4B5FD;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: calc(80px * var(--font-scale));
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 16px;
+  font-family: 'Syne', sans-serif;
+  background: linear-gradient(135deg, #FFFFFF 0%, #C4B5FD 50%, #818CF8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-sub {
+  font-size: calc(22px * var(--font-scale));
+  font-weight: 400;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+.hero-tags {
+  font-size: calc(13px * var(--font-scale));
+  color: rgba(139,92,246,0.8);
+  letter-spacing: 0.04em;
+  font-family: 'SF Mono', monospace;
+}
+
+/* Sections */
+.section { padding: 64px 40px; max-width: 960px; margin: 0 auto; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--purple-faint); border: 1px solid #D4B8FF;
+  border-radius: 100px; padding: 4px 14px;
+  font-size: calc(11px * var(--font-scale)); font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--purple);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: calc(36px * var(--font-scale));
+  font-weight: 800; color: var(--navy);
+  letter-spacing: -0.03em; line-height: 1.1;
+  margin-bottom: 12px;
+}
+.section-desc {
+  font-size: calc(16px * var(--font-scale));
+  color: var(--muted); line-height: 1.7; max-width: 600px;
+  margin-bottom: 40px;
+}
+
+/* How it works - 3 col */
+.how-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+}
+.how-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px; padding: 28px 24px;
+  position: relative; overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.how-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(107,33,248,0.1); }
+.how-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--purple), var(--blue));
+}
+.how-num {
+  font-size: calc(48px * var(--font-scale)); font-weight: 800;
+  color: rgba(107,33,248,0.08); line-height: 1;
+  font-family: 'Syne', sans-serif; margin-bottom: 12px;
+  letter-spacing: -0.04em;
+}
+.how-card h3 {
+  font-size: calc(18px * var(--font-scale)); font-weight: 700;
+  color: var(--navy); margin-bottom: 8px;
+  font-family: 'Syne', sans-serif;
+}
+.how-card p {
+  font-size: calc(14px * var(--font-scale)); color: var(--muted); line-height: 1.7;
+}
+
+/* Format grid */
+.format-grid {
+  display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px;
+}
+.format-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 14px;
+  text-align: center;
+  transition: all 0.2s;
+  cursor: default;
+}
+.format-card:hover {
+  border-color: #C4B5FD;
+  box-shadow: 0 4px 20px rgba(107,33,248,0.08);
+  transform: translateY(-2px);
+}
+.format-icon {
+  font-size: 26px; margin-bottom: 8px; line-height: 1;
+}
+.format-name {
+  font-size: calc(12px * var(--font-scale)); font-weight: 700;
+  color: var(--navy); margin-bottom: 4px;
+  font-family: 'Syne', sans-serif;
+}
+.format-exts {
+  font-size: calc(10px * var(--font-scale)); color: var(--muted);
+  line-height: 1.5; font-family: 'SF Mono', monospace;
+}
+
+/* Remote sources timeline */
+.sources-row {
+  display: flex; align-items: center; gap: 0;
+  overflow-x: auto; padding: 8px 0;
+}
+.source-item {
+  display: flex; flex-direction: column; align-items: center;
+  min-width: 110px; flex: 1;
+}
+.source-dot {
+  width: 48px; height: 48px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 8px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: all 0.2s;
+  position: relative; z-index: 1;
+}
+.source-dot:hover { transform: scale(1.1); box-shadow: 0 4px 16px rgba(107,33,248,0.15); }
+.source-label {
+  font-size: calc(11px * var(--font-scale)); font-weight: 600;
+  color: var(--navy); text-align: center;
+  font-family: 'Syne', sans-serif;
+}
+.source-sub {
+  font-size: calc(10px * var(--font-scale)); color: var(--muted);
+  text-align: center; margin-top: 2px;
+}
+.source-arrow {
+  flex: 0 0 24px; height: 2px;
+  background: linear-gradient(90deg, #C4B5FD, #818CF8);
+  margin-top: -28px;
+  position: relative;
+}
+.source-arrow::after {
+  content: ''; position: absolute; right: -4px; top: -4px;
+  width: 0; height: 0;
+  border-left: 8px solid #818CF8;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+/* Deep modes */
+.deep-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+.deep-card {
+  background: var(--card); border-radius: 16px; padding: 28px;
+  border: 1px solid var(--border); overflow: hidden; position: relative;
+}
+.deep-card::after {
+  content: ''; position: absolute; top: 0; right: 0;
+  width: 120px; height: 120px; border-radius: 0 0 0 120px;
+  opacity: 0.06;
+}
+.deep-card.pdf::after { background: var(--purple); }
+.deep-card.code::after { background: var(--blue); }
+.deep-card-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+}
+.deep-badge {
+  font-family: 'SF Mono', monospace;
+  font-size: calc(13px * var(--font-scale)); font-weight: 700;
+  padding: 5px 12px; border-radius: 8px;
+}
+.deep-badge.pdf { background: var(--purple-faint); color: var(--purple); }
+.deep-badge.code { background: #EFF6FF; color: var(--blue); }
+.deep-card h3 {
+  font-size: calc(18px * var(--font-scale)); font-weight: 700;
+  color: var(--navy); font-family: 'Syne', sans-serif;
+}
+.deep-list {
+  list-style: none; display: flex; flex-direction: column; gap: 10px;
+}
+.deep-list li {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: calc(14px * var(--font-scale)); color: var(--text);
+}
+.deep-list li svg { flex-shrink: 0; margin-top: 2px; }
+
+/* Quick ref table */
+.ref-table {
+  width: 100%; border-collapse: collapse;
+  border-radius: 12px; overflow: hidden;
+  border: 1px solid var(--border);
+  font-size: calc(14px * var(--font-scale));
+}
+.ref-table thead tr {
+  background: var(--navy);
+}
+.ref-table thead th {
+  padding: 12px 18px; text-align: left;
+  font-size: calc(11px * var(--font-scale));
+  font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: rgba(255,255,255,0.6);
+  font-family: 'Syne', sans-serif;
+}
+.ref-table tbody tr { border-bottom: 1px solid var(--border); }
+.ref-table tbody tr:last-child { border-bottom: none; }
+.ref-table tbody tr:hover { background: var(--purple-faint); }
+.ref-table td { padding: 12px 18px; vertical-align: top; }
+.ref-table td:first-child {
+  font-family: 'SF Mono', monospace;
+  font-size: calc(12px * var(--font-scale)); color: var(--purple);
+  white-space: nowrap; font-weight: 500;
+}
+.ref-table td:nth-child(2) { color: var(--text); }
+.ref-table td:nth-child(3) {
+  font-size: calc(12px * var(--font-scale));
+  color: var(--muted); font-style: italic;
+}
+.tag {
+  display: inline-block; font-size: calc(10px * var(--font-scale));
+  font-weight: 700; padding: 2px 7px; border-radius: 4px;
+  letter-spacing: 0.05em; text-transform: uppercase;
+}
+.tag-mcp { background: #EFF6FF; color: var(--blue); }
+.tag-local { background: var(--purple-faint); color: var(--purple); }
+.tag-deep { background: #FDF4FF; color: #9333EA; }
+
+/* Divider */
+.page-divider {
+  max-width: 960px; margin: 0 auto;
+  border: none; border-top: 1px solid var(--border);
+}
+
+/* Footer */
+.page-footer {
+  background: var(--navy);
+  padding: 32px 40px;
+  text-align: center;
+}
+.footer-inner {
+  max-width: 960px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-cmd {
+  font-family: 'SF Mono', monospace;
+  font-size: calc(13px * var(--font-scale));
+  color: rgba(255,255,255,0.4);
+}
+.footer-version {
+  font-size: calc(12px * var(--font-scale));
+  color: rgba(255,255,255,0.3);
+}
+
+/* Animate on scroll */
+.anim { opacity: 0; transform: translateY(20px); transition: all 0.5s cubic-bezier(0.25,0.46,0.45,0.94); }
+.anim.visible { opacity: 1; transform: translateY(0); }
+.anim:nth-child(2) { transition-delay: 0.1s; }
+.anim:nth-child(3) { transition-delay: 0.2s; }
+.anim:nth-child(4) { transition-delay: 0.3s; }
+.anim:nth-child(5) { transition-delay: 0.4s; }
+
+/* Code block */
+.code-wrapper { position: relative; margin: 0; }
+.code-wrapper:hover .copy-btn { opacity: 1; }
+.code-block {
+  background: var(--code-bg); border: 1px solid #D4B8FF;
+  border-left: 4px solid var(--purple);
+  border-radius: 10px; padding: 16px 20px;
+  font-family: 'SF Mono', SFMono-Regular, Menlo, monospace;
+  font-size: calc(12px * var(--font-scale)); line-height: 1.8;
+  color: var(--code-text); white-space: pre; overflow-x: auto;
+}
+.copy-btn {
+  position: absolute; top: 8px; right: 8px;
+  padding: 4px 10px; border-radius: 6px;
+  font-size: calc(11px * var(--font-scale)); font-weight: 500;
+  background: rgba(107,33,248,0.1); border: 1px solid rgba(107,33,248,0.2);
+  color: var(--purple); cursor: pointer; opacity: 0; transition: opacity 0.2s;
+}
+
+@media print {
+  #ui-toolbar, #ui-edit-bar, #ui-editor-modal { display: none !important; }
+  body { background: #FFF !important; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  .anim { opacity: 1 !important; transform: none !important; }
+  .how-card, .format-card, .deep-card { break-inside: avoid; }
+}
+@media (max-width: 768px) {
+  .format-grid { grid-template-columns: repeat(2, 1fr); }
+  .how-grid { grid-template-columns: 1fr; }
+  .deep-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: calc(56px * var(--font-scale)); }
+  .footer-inner { flex-direction: column; gap: 8px; }
+  .sources-row { overflow-x: scroll; }
+}
+</style>
+</head>
+<body>
+
+<main id="ui-content">
+
+<!-- HERO -->
+<div class="hero">
+  <svg class="hero-svg" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <radialGradient id="rg1" cx="20%" cy="30%"><stop offset="0%" stop-color="#6B21F8" stop-opacity="0.6"/><stop offset="100%" stop-color="#6B21F8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="rg2" cx="80%" cy="70%"><stop offset="0%" stop-color="#2563EB" stop-opacity="0.4"/><stop offset="100%" stop-color="#2563EB" stop-opacity="0"/></radialGradient>
+      <radialGradient id="rg3" cx="50%" cy="50%"><stop offset="0%" stop-color="#EC4899" stop-opacity="0.15"/><stop offset="100%" stop-color="#EC4899" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1200" height="500" fill="url(#rg1)"/>
+    <rect width="1200" height="500" fill="url(#rg2)"/>
+    <rect width="1200" height="500" fill="url(#rg3)"/>
+    <!-- Grid lines -->
+    <line x1="0" y1="125" x2="1200" y2="125" stroke="#6B21F8" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.3"/>
+    <line x1="0" y1="250" x2="1200" y2="250" stroke="#6B21F8" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.3"/>
+    <line x1="0" y1="375" x2="1200" y2="375" stroke="#6B21F8" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.3"/>
+    <line x1="300" y1="0" x2="300" y2="500" stroke="#6B21F8" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.3"/>
+    <line x1="600" y1="0" x2="600" y2="500" stroke="#6B21F8" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.3"/>
+    <line x1="900" y1="0" x2="900" y2="500" stroke="#6B21F8" stroke-width="0.5" stroke-dasharray="4,8" opacity="0.3"/>
+    <!-- Floating nodes -->
+    <circle cx="100" cy="80" r="4" fill="#8B5CF6" opacity="0.6"><animate attributeName="opacity" values="0.6;0.2;0.6" dur="3s" repeatCount="indefinite"/></circle>
+    <circle cx="1100" cy="420" r="6" fill="#2563EB" opacity="0.5"><animate attributeName="opacity" values="0.5;0.15;0.5" dur="4s" repeatCount="indefinite"/></circle>
+    <circle cx="200" cy="380" r="3" fill="#EC4899" opacity="0.4"><animate attributeName="opacity" values="0.4;0.1;0.4" dur="2.5s" repeatCount="indefinite"/></circle>
+    <circle cx="950" cy="120" r="5" fill="#6B21F8" opacity="0.5"><animate attributeName="opacity" values="0.5;0.2;0.5" dur="3.5s" repeatCount="indefinite"/></circle>
+    <!-- Connecting lines -->
+    <line x1="100" y1="80" x2="200" y2="380" stroke="#8B5CF6" stroke-width="1" opacity="0.2"/>
+    <line x1="1100" y1="420" x2="950" y2="120" stroke="#2563EB" stroke-width="1" opacity="0.2"/>
+    <line x1="600" y1="0" x2="100" y2="80" stroke="#8B5CF6" stroke-width="0.5" opacity="0.15"/>
+  </svg>
+
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">Claude Code Skill</div>
+    <h1>/reader</h1>
+    <div class="hero-sub">Read anything. Ask once. Get answers.</div>
+    <div class="hero-tags">80+ file formats &nbsp;·&nbsp; Confluence &nbsp;·&nbsp; Radar &nbsp;·&nbsp; Code &nbsp;·&nbsp; Crash dumps &nbsp;·&nbsp; Deep PDF &nbsp;·&nbsp; Directory scan</div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div class="section">
+  <div class="section-label">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+    How it works
+  </div>
+  <div class="section-title">One command. Zero MCP knowledge required.</div>
+  <div class="section-desc">You give /reader a file, URL, meeting link, or Radar ID. It figures out the rest — routing to the right MCP, converting formats, chunking large files. You just ask.</div>
+
+  <div class="how-grid">
+    <div class="how-card anim">
+      <div class="how-num">01</div>
+      <h3>Drop anything in</h3>
+      <p>File path, https:// URL, rdar:// ticket, a folder, or an .mp4. /reader detects the type automatically, runs the right converter or MCP, and gives you the content.</p>
+    </div>
+    <div class="how-card anim">
+      <div class="how-num">02</div>
+      <h3>No MCP knowledge needed</h3>
+      <p>Confluence, Radar, Bandicoot, SWE Codesearch — reader routes to the correct MCP for you. You don't need to know which server handles what. The routing is built in.</p>
+    </div>
+    <div class="how-card anim">
+      <div class="how-num">03</div>
+      <h3>Get real answers</h3>
+      <p>Cited, grounded responses. Deep PDF mode builds a SQLite memory index with page citations. Code mode traces call graphs. Every answer cites its source.</p>
+    </div>
+  </div>
+</div>
+
+<hr class="page-divider">
+
+<!-- FORMAT GRID -->
+<div class="section">
+  <div class="section-label">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    80+ File Formats
+  </div>
+  <div class="section-title">If it exists on your Mac, reader can read it.</div>
+  <div class="section-desc" style="margin-bottom:28px;">PDFs become searchable text. .docx becomes markdown tables. Xcode bundles expose their guts. Zips get unpacked and recursed. <strong style="color:var(--navy);">You drop the file — reader handles the rest.</strong></div>
+
+  <div class="format-grid">
+    <div class="format-card anim">
+      <div class="format-icon">📝</div>
+      <div class="format-name">Text & Markdown</div>
+      <div class="format-exts">.txt .md .rst<br>.org .log</div>
+    </div>
+    <div class="format-card anim">
+      <div class="format-icon">💻</div>
+      <div class="format-name">Code</div>
+      <div class="format-exts">Python Swift JS TS Go<br>Rust C++ Java +30</div>
+    </div>
+    <div class="format-card anim">
+      <div class="format-icon">📊</div>
+      <div class="format-name">Office</div>
+      <div class="format-exts">.docx .xlsx .pptx<br>.doc .xls .ppt</div>
+    </div>
+    <div class="format-card anim">
+      <div class="format-icon">🍎</div>
+      <div class="format-name">Apple iWork</div>
+      <div class="format-exts"><span style="color:#B45309;font-weight:600;">NEW</span> .pages .numbers<br>.key .rtf — finally readable</div>
+    </div>
+    <div class="format-card anim">
+      <div class="format-icon">📄</div>
+      <div class="format-name">PDF</div>
+      <div class="format-exts">pymupdf extraction<br>page-by-page text</div>
+    </div>
+    <div class="format-card anim">
+      <div class="format-icon">🖼</div>
+      <div class="format-name">Images</div>
+      <div class="format-exts">.png .jpg .heic<br>.gif .tiff .webp</div>
+    </div>
+    <div class="format-card anim">
+      <div class="format-icon">📦</div>
+      <div class="format-name">Archives</div>
+      <div class="format-exts">.zip .tar .gz .7z<br>.ipa .apk .jar</div>
+    </div>
+    <div class="format-card anim">
+      <div class="format-icon">🗄</div>
+      <div class="format-name">Structured Data</div>
+      <div class="format-exts">.sqlite .ipynb<br>.plist .epub .yaml</div>
+    </div>
+    <div class="format-card anim">
+      <div class="format-icon">🔨</div>
+      <div class="format-name">Xcode</div>
+      <div class="format-exts">.xcodeproj<br>.mobileprovision .dSYM</div>
+    </div>
+    <div class="format-card anim">
+      <div class="format-icon">🎵</div>
+      <div class="format-name">Media</div>
+      <div class="format-exts">.mp4 .mp3 .wav .m4a<br>full transcription</div>
+    </div>
+  </div>
+
+  <!-- Apple-native callout -->
+  <div style="background:linear-gradient(135deg,#FFFBEA,#FFF8DC);border:1px solid #F5C842;border-radius:12px;padding:18px 22px;margin-top:24px;display:flex;align-items:flex-start;gap:14px;">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2" stroke-linecap="round" style="flex-shrink:0;margin-top:1px;"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2z"/><path d="M12 8v4l3 3"/></svg>
+    <div>
+      <div style="font-size:calc(14px * var(--font-scale));font-weight:700;color:#92400E;margin-bottom:4px;">First-ever support for Apple-native files</div>
+      <div style="font-size:calc(13px * var(--font-scale));color:#78350F;line-height:1.65;"><strong style="color:#7A4A00;">.pages, .numbers, .key</strong> — iWork files that Claude could never read before. Reader exports them silently using AppleScript and reads the full content. Your <code style="background:#FEF3C7;padding:1px 6px;border-radius:4px;font-family:'SF Mono',monospace;font-size:calc(11px * var(--font-scale));color:#92400E;">design.pages</code>, budget spreadsheets, and Keynote decks are finally readable.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="page-divider">
+
+<!-- REMOTE SOURCES -->
+<div class="section">
+  <div class="section-label">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+    Remote Sources
+  </div>
+  <div class="section-title">Every service. One command.</div>
+  <div class="section-desc" style="margin-bottom:36px;">Drop in any link and reader calls the right MCP. Confluence, Radar, code search, crash dumps — all handled automatically. Webex, Slack, and Mail MCP integrations coming soon.</div>
+
+  <div class="sources-row">
+    <div class="source-item">
+      <div class="source-dot" style="background:linear-gradient(135deg,#EFF6FF,#DBEAFE);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>
+      </div>
+      <div class="source-label">URL</div>
+      <div class="source-sub">AppleFetch</div>
+    </div>
+    <div class="source-arrow"></div>
+    <div class="source-item">
+      <div class="source-dot" style="background:linear-gradient(135deg,#F0EBFF,#E0D8FF);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <div class="source-label">Confluence</div>
+      <div class="source-sub">SD + Corp</div>
+    </div>
+    <div class="source-arrow"></div>
+    <div class="source-item">
+      <div class="source-dot" style="background:linear-gradient(135deg,#FFF0F0,#FFE0E0);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      </div>
+      <div class="source-label">Radar</div>
+      <div class="source-sub">rdar:// tickets</div>
+    </div>
+    <div class="source-arrow"></div>
+    <div class="source-item">
+      <div class="source-dot" style="background:linear-gradient(135deg,#F5F0FF,#EDE0FF);border:1px dashed #C4B5FD;opacity:0.7;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7C3AED" stroke-width="2" stroke-linecap="round"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+      </div>
+      <div class="source-label" style="opacity:0.6;">Webex</div>
+      <div class="source-sub" style="color:#7C3AED;font-weight:600;">coming soon</div>
+    </div>
+    <div class="source-arrow"></div>
+    <div class="source-item">
+      <div class="source-dot" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+      <div class="source-label">Code Search</div>
+      <div class="source-sub">SWE Codesearch</div>
+    </div>
+    <div class="source-arrow"></div>
+    <div class="source-item">
+      <div class="source-dot" style="background:linear-gradient(135deg,#FFF5F0,#FFEDE0);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="2" stroke-linecap="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+      </div>
+      <div class="source-label">ACP Trace</div>
+      <div class="source-sub">Bandicoot MCP</div>
+    </div>
+    <div class="source-arrow"></div>
+    <div class="source-item">
+      <div class="source-dot" style="background:linear-gradient(135deg,#FFF0F5,#FFE0EC);">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#BE185D" stroke-width="2" stroke-linecap="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      </div>
+      <div class="source-label">Crash Dump</div>
+      <div class="source-sub">.ips / .crash</div>
+    </div>
+  </div>
+</div>
+
+<hr class="page-divider">
+
+<!-- DEEP MODES -->
+<div class="section">
+  <div class="section-label">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+    Deep Analysis Modes
+  </div>
+  <div class="section-title">Go beyond summaries.</div>
+  <div class="section-desc" style="margin-bottom:28px;">When you need structured extraction, persistent Q&A, or call-graph tracing, the deep modes have you covered.</div>
+
+  <div class="deep-grid">
+    <div class="deep-card pdf">
+      <div class="deep-card-header">
+        <div class="deep-badge pdf">--deep</div>
+        <h3>Deep PDF Analysis</h3>
+      </div>
+      <ul class="deep-list">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Chunks PDF intelligently: TOC → heading → page → token
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Extracts facts, constraints, definitions per chunk
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          SQLite memory index with BM25 search
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Answers with [Source N, page P] citations
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <code style="background:var(--code-bg);color:var(--code-text);padding:1px 6px;border-radius:4px;font-size:calc(12px * var(--font-scale));font-family:'SF Mono',monospace;">--persist</code> for follow-up Q&A sessions
+        </li>
+      </ul>
+      <div style="margin-top:20px;padding:12px 16px;background:var(--code-bg);border-radius:8px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:var(--code-text);line-height:1.8;">
+        /reader spec.pdf --deep "What are the timer values?"<br>
+        /reader spec.pdf --deep --persist<br>
+        /reader spec.pdf --query "T311?" --persist
+      </div>
+    </div>
+    <div class="deep-card code">
+      <div class="deep-card-header">
+        <div class="deep-badge code">--index</div>
+        <h3>Codebase Indexing</h3>
+      </div>
+      <ul class="deep-list">
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          tree-sitter symbol extraction (10+ languages)
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          Call graph with callers/callees, resolved edges
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          BM25 + FTS5 search across all symbols
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <code style="background:#EFF6FF;color:var(--blue);padding:1px 6px;border-radius:4px;font-size:calc(12px * var(--font-scale));font-family:'SF Mono',monospace;">--trace</code> for call chain depth-2 traversal
+        </li>
+        <li>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          <code style="background:#EFF6FF;color:var(--blue);padding:1px 6px;border-radius:4px;font-size:calc(12px * var(--font-scale));font-family:'SF Mono',monospace;">--security</code> for SQL injection / memory safety scan
+        </li>
+      </ul>
+      <div style="margin-top:20px;padding:12px 16px;background:#EFF6FF;border-radius:8px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:var(--blue);line-height:1.8;">
+        /reader ~/project/ --index<br>
+        /reader ~/project/ --trace "authenticate"<br>
+        /reader ~/project/ --security
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="page-divider">
+
+<!-- QUICK REFERENCE -->
+<div class="section">
+  <div class="section-label">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6B21F8" stroke-width="2.5" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    Quick Reference
+  </div>
+  <div class="section-title">Every command, at a glance.</div>
+  <div style="margin-bottom:28px;"></div>
+
+  <div style="overflow:hidden;border-radius:12px;border:1px solid var(--border);">
+  <table class="ref-table">
+    <thead>
+      <tr>
+        <th>Command</th>
+        <th>What it does</th>
+        <th>Type</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>/reader file.pdf</td>
+        <td>Summarize any file — auto-detects size, format, uses right converter</td>
+        <td><span class="tag tag-local">local</span></td>
+      </tr>
+      <tr>
+        <td>/reader file.pdf --deep "question"</td>
+        <td>Deep chunked analysis with page-cited answers from SQLite memory</td>
+        <td><span class="tag tag-deep">deep</span></td>
+      </tr>
+      <tr>
+        <td>/reader file.pdf --deep --persist</td>
+        <td>Deep read + save index for follow-up Q&A without re-reading</td>
+        <td><span class="tag tag-deep">deep</span></td>
+      </tr>
+      <tr>
+        <td>/reader dir/</td>
+        <td>Read all files in directory recursively, hierarchical summary</td>
+        <td><span class="tag tag-local">local</span></td>
+      </tr>
+      <tr>
+        <td>/reader dir/ --index</td>
+        <td>Index codebase for symbol search, call graph, and traces</td>
+        <td><span class="tag tag-deep">code</span></td>
+      </tr>
+      <tr>
+        <td>/reader dir/ --trace "symbol"</td>
+        <td>Show callers and callees of a symbol to depth 2 with file:line</td>
+        <td><span class="tag tag-deep">code</span></td>
+      </tr>
+      <tr>
+        <td>/reader https://confluence.sd...</td>
+        <td>Read Confluence SD page by URL or page ID</td>
+        <td><span class="tag tag-mcp">mcp</span></td>
+      </tr>
+      <tr>
+        <td>/reader rdar://12345678</td>
+        <td>Fetch Radar ticket with full metadata and key/value pairs</td>
+        <td><span class="tag tag-mcp">mcp</span></td>
+      </tr>
+      <tr>
+        <td>/reader https://appleinc.webex.com/...</td>
+        <td style="color:#9CA3AF;font-style:italic;">Coming soon — Webex, Slack, Mail MCP pending Apple approval. Download .mp4 for now.</td>
+        <td><span class="tag" style="background:#F3F4F6;color:#9CA3AF;">soon</span></td>
+      </tr>
+      <tr>
+        <td>/reader meeting.mp4</td>
+        <td>Transcribe Webex/any video recording locally</td>
+        <td><span class="tag tag-local">local</span></td>
+      </tr>
+      <tr>
+        <td>/reader trace.acp "query"</td>
+        <td>Decode ACP cellular trace via Bandicoot MCP</td>
+        <td><span class="tag tag-mcp">mcp</span></td>
+      </tr>
+      <tr>
+        <td>/reader crash.ips</td>
+        <td>Symbolicate crash dump via Bandicoot MCP</td>
+        <td><span class="tag tag-mcp">mcp</span></td>
+      </tr>
+      <tr>
+        <td>/reader --search "NSURLSession"</td>
+        <td>Search Apple codebases via SWE Codesearch MCP</td>
+        <td><span class="tag tag-mcp">mcp</span></td>
+      </tr>
+      <tr>
+        <td>/reader --health</td>
+        <td>Check all Python deps, system tools, and MCP connectivity</td>
+        <td><span class="tag tag-local">util</span></td>
+      </tr>
+      <tr>
+        <td>/reader --setup</td>
+        <td>First-time install: venv, packages, MCP guidance</td>
+        <td><span class="tag tag-local">util</span></td>
+      </tr>
+      <tr>
+        <td>/reader --help</td>
+        <td>Complete command reference with all flags</td>
+        <td><span class="tag tag-local">util</span></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <!-- Install block -->
+  <div style="margin-top:36px;background:var(--navy);border-radius:16px;padding:28px;overflow:hidden;position:relative;">
+    <div style="position:absolute;top:-20px;right:-20px;width:120px;height:120px;border-radius:50%;background:rgba(107,33,248,0.15);"></div>
+    <div style="position:absolute;bottom:-30px;left:20px;width:80px;height:80px;border-radius:50%;background:rgba(37,99,235,0.1);"></div>
+    <div style="position:relative;z-index:1;">
+      <div style="font-size:calc(20px * var(--font-scale));font-weight:700;color:#FFFFFF;font-family:'Syne',sans-serif;margin-bottom:6px;">Get started in 2 minutes</div>
+      <div style="font-size:calc(14px * var(--font-scale));color:rgba(255,255,255,0.5);margin-bottom:20px;">Download, unzip, run setup — and /reader is ready. Whisper model included.</div>
+
+      <!-- Download button -->
+      <div style="text-align:center;margin-bottom:20px;">
+        <a href="https://apple.box.com/s/x420aaww4lpsp59wsgn8kuu2oo5kz17t" target="_blank"
+           style="display:inline-block;background:linear-gradient(135deg,#8B5CF6 0%,#6D28D9 100%);color:#FFFFFF;text-decoration:none;font-family:'Syne',-apple-system,sans-serif;font-size:calc(15px * var(--font-scale));font-weight:700;padding:14px 40px;border-radius:10px;letter-spacing:-0.01em;box-shadow:0 4px 20px rgba(109,40,217,0.5);">
+          &#8595;&nbsp; Download reader.zip from Box
+        </a>
+        <div style="font-size:calc(11px * var(--font-scale));color:rgba(255,255,255,0.3);margin-top:8px;">Requires Apple Connect &nbsp;·&nbsp; 445 MB</div>
+      </div>
+
+      <div class="code-wrapper">
+        <div class="code-block" style="background:#0A1120;border-color:rgba(107,33,248,0.4);color:#C4B5FD;">
+# 1. Unzip into Claude skills
+unzip reader.zip -d ~/.claude/skills/
+
+# 2. First-time setup (menu-driven, ~2 min)
+/reader --setup
+
+# 3. Install ffmpeg for audio/video
+brew install ffmpeg   # for audio/video
+
+# 4. Verify everything is green
+/reader --health</div>
+        <button class="copy-btn" onclick="copyCode(this)">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="vertical-align:-2px;"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="page-footer">
+  <div class="footer-inner">
+    <div class="footer-cmd">/reader --help &nbsp;·&nbsp; /reader --health &nbsp;·&nbsp; /reader --setup</div>
+    <div class="footer-version">by Harsh Kashyap &nbsp;·&nbsp; ~/.claude/skills/reader/</div>
+  </div>
+</div>
+
+</main>
+
+<!-- WYSIWYG Edit Bar -->
+<div id="ui-edit-bar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:10000;padding:10px 20px;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);flex-direction:column;gap:8px;font-family:system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-bottom:1px solid rgba(0,0,0,0.06);">
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <span style="color:#1A2B3D;font-size:13px;font-weight:600;">Edit Mode — click any text to edit</span>
+    <div style="display:flex;gap:6px;">
+      <button onclick="document.execCommand('bold')" style="padding:5px 10px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-weight:800;cursor:pointer;background:#FFF;color:#374151;">B</button>
+      <button onclick="document.execCommand('italic')" style="padding:5px 10px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-style:italic;cursor:pointer;background:#FFF;color:#374151;">I</button>
+      <button onclick="saveEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#34C759;color:#FFF;">Save</button>
+      <button onclick="downloadEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#007AFF;color:#FFF;">Download</button>
+      <button onclick="cancelEdits()" style="padding:5px 12px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-weight:600;cursor:pointer;background:#FFF;color:#374151;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="ui-editor-modal" style="display:none;position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);font-family:system-ui,sans-serif;">
+  <div style="position:absolute;inset:16px;background:#1E1E2E;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#181825;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <span style="color:#CDD6F4;font-size:13px;font-weight:600;">Source Editor</span>
+      <div style="display:flex;gap:8px;">
+        <button onclick="saveSource()" style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;background:#A6E3A1;color:#1E1E2E;">Apply</button>
+        <button onclick="closeSourceEditor()" style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.06);color:#CDD6F4;">Close</button>
+      </div>
+    </div>
+    <textarea id="editor-area" spellcheck="false" style="flex:1;width:100%;resize:none;border:none;outline:none;padding:16px;font-family:'SF Mono',monospace;font-size:13px;line-height:1.6;background:#1E1E2E;color:#CDD6F4;tab-size:2;white-space:pre;overflow:auto;box-sizing:border-box;"></textarea>
+  </div>
+</div>
+
+<!-- Floating toolbar -->
+<div id="ui-toolbar" style="position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;align-items:center;gap:2px;background:rgba(15,27,45,0.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:4px 6px;border-radius:100px;font-family:system-ui,sans-serif;user-select:none;cursor:grab;touch-action:none;border:1px solid rgba(107,33,248,0.15);">
+  <button onclick="adjSize(-0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:var(--navy);display:flex;align-items:center;justify-content:center;" title="Smaller">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
+  </button>
+  <span id="size-label" style="font-size:11px;font-weight:600;min-width:32px;text-align:center;opacity:0.4;pointer-events:none;color:var(--navy);">100%</span>
+  <button onclick="adjSize(0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:var(--navy);display:flex;align-items:center;justify-content:center;" title="Larger">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <div style="width:1px;height:16px;background:var(--navy);opacity:0.15;margin:0 2px;"></div>
+  <button onclick="openEditor()" id="edit-btn" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:var(--navy);display:flex;align-items:center;justify-content:center;" title="Edit (Ctrl+E)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  </button>
+  <div style="padding:0 4px;cursor:grab;opacity:0.25;display:flex;align-items:center;color:var(--navy);">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="6" cy="22" r="2"/><circle cx="14" cy="22" r="2"/></svg>
+  </div>
+</div>
+
+<script>
+let fs = parseFloat(localStorage.getItem('ui-font-scale') || '1');
+document.documentElement.style.setProperty('--font-scale', fs);
+document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+function adjSize(d) {
+  fs = Math.max(0.5, Math.min(2.5, +(fs + d).toFixed(1)));
+  document.documentElement.style.setProperty('--font-scale', fs);
+  document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+  localStorage.setItem('ui-font-scale', fs);
+}
+// Scroll animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.anim').forEach(el => observer.observe(el));
+
+// Toolbar drag
+(function() {
+  const el = document.getElementById('ui-toolbar');
+  let dragging = false, startX, startY, elX, elY;
+  const saved = JSON.parse(localStorage.getItem('ui-toolbar-pos2') || 'null');
+  if (saved) applyPos(saved);
+  function applyPos(p) {
+    el.style.transition = 'none';
+    el.style.top = p.top != null ? p.top + 'px' : 'auto'; el.style.bottom = p.bottom != null ? p.bottom + 'px' : 'auto';
+    el.style.left = p.left != null ? p.left + 'px' : 'auto'; el.style.right = p.right != null ? p.right + 'px' : 'auto';
+    void el.offsetHeight; el.style.transition = '';
+  }
+  function snapToCorner() {
+    const r = el.getBoundingClientRect(); const cx = r.left + r.width/2, cy = r.top + r.height/2; const pos = {};
+    if (cy < innerHeight/2) { pos.top = 16; pos.bottom = null; } else { pos.bottom = 16; pos.top = null; }
+    if (cx < innerWidth/2) { pos.left = 16; pos.right = null; } else { pos.right = 16; pos.left = null; }
+    el.style.transition = 'all 0.3s cubic-bezier(0.25,0.46,0.45,0.94)';
+    applyPos(pos); localStorage.setItem('ui-toolbar-pos2', JSON.stringify(pos));
+  }
+  el.addEventListener('pointerdown', function(e) {
+    if (e.target.tagName === 'BUTTON') return;
+    dragging = true; el.style.cursor = 'grabbing'; el.style.transition = 'none';
+    const r = el.getBoundingClientRect(); startX = e.clientX; startY = e.clientY; elX = r.left; elY = r.top;
+    el.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointermove', function(e) {
+    if (!dragging) return;
+    el.style.top = (elY + e.clientY - startY) + 'px'; el.style.bottom = 'auto';
+    el.style.left = (elX + e.clientX - startX) + 'px'; el.style.right = 'auto';
+  });
+  window.addEventListener('pointerup', function() { if (!dragging) return; dragging = false; el.style.cursor = 'grab'; snapToCorner(); });
+})();
+
+// Edit mode
+let isEditing = false, editSnapshot = '';
+function openEditor() {
+  if (isEditing) { cancelEdits(); return; }
+  isEditing = true;
+  const c = document.getElementById('ui-content');
+  editSnapshot = c.innerHTML; c.contentEditable = 'true';
+  c.style.outline = '2px dashed rgba(107,33,248,0.2)'; c.style.outlineOffset = '-2px';
+  document.getElementById('ui-edit-bar').style.display = 'flex';
+  document.getElementById('edit-btn').style.background = 'rgba(107,33,248,0.1)';
+}
+function saveEdits() {
+  const c = document.getElementById('ui-content'); c.contentEditable = 'false'; c.style.outline = ''; c.style.outlineOffset = '';
+  document.getElementById('ui-edit-bar').style.display = 'none'; document.getElementById('edit-btn').style.background = 'transparent';
+  editSnapshot = ''; isEditing = false;
+}
+function cancelEdits() {
+  const c = document.getElementById('ui-content'); c.innerHTML = editSnapshot; c.contentEditable = 'false'; c.style.outline = ''; c.style.outlineOffset = '';
+  document.getElementById('ui-edit-bar').style.display = 'none'; document.getElementById('edit-btn').style.background = 'transparent';
+  isEditing = false;
+}
+function downloadEdits() {
+  const c = document.getElementById('ui-content'); const s = document.querySelector('head style');
+  const html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>' + document.title + '</title>\n<style>\n' + (s ? s.textContent : '') + '\n</style>\n</head>\n<body>\n' + c.innerHTML + '\n</body>\n</html>';
+  const blob = new Blob([html], {type: 'text/html'}); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = 'reader-guide.html'; a.click(); URL.revokeObjectURL(url);
+}
+function openSourceEditor() {
+  document.getElementById('editor-area').value = document.getElementById('ui-content').innerHTML;
+  document.getElementById('ui-editor-modal').style.display = 'block';
+}
+function closeSourceEditor() { document.getElementById('ui-editor-modal').style.display = 'none'; }
+function saveSource() { document.getElementById('ui-content').innerHTML = document.getElementById('editor-area').value; closeSourceEditor(); }
+
+// Copy code
+function copyCode(btn) {
+  const code = btn.previousElementSibling.textContent;
+  navigator.clipboard.writeText(code);
+  const orig = btn.innerHTML;
+  btn.innerHTML = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" style="vertical-align:-2px;"><polyline points="20 6 9 17 4 12"/></svg> Copied';
+  setTimeout(() => btn.innerHTML = orig, 2000);
+}
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'e') { e.preventDefault(); openEditor(); }
+  if (e.key === 'Escape') { if (isEditing) { cancelEdits(); return; } closeSourceEditor(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === '0') { e.preventDefault(); fs = 1; adjSize(0); }
+});
+</script>
+</body>
+</html>

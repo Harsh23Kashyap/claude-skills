@@ -1,0 +1,43 @@
+# OS / editor noise
+.DS_Store
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Backup / scratch
+*.bak
+*.tmp
+*.log
+*.orig
+pdf.slim.bak/
+
+# Python build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Local CLI per-project state (Claude Code, Codex, Cursor, etc.)
+.claude/
+.cursor/
+.codex/
+.opencode/
+
+# Claude/Codex upstream system-installed skills — not user-authored
+.system/
+codex-primary-runtime/
+
+# Downloaded model weights (runtime artifacts)
+reader/models/
+
+# Secrets — never commit
+.env
+.env.*
+*.env
+credentials.*
+*api*key*.json

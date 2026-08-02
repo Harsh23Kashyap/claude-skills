@@ -1,0 +1,10 @@
+{"id": "q01", "category": "symbol_lookup", "query": "where is the TOC extraction logic for markdown defined", "expected_files": ["reader/scripts/reader-ingest.py"], "expected_phrases": ["extract_toc_markdown", "extract_toc"]}
+{"id": "q02", "category": "behavior", "query": "how does brainstorm handle prior work for a topic", "expected_files": ["brainstorm/SKILL.md"], "expected_phrases": ["brainstorm-history", "Continue", "Revisit", "Start fresh"]}
+{"id": "q03", "category": "behavior", "query": "what does the knowledge skill use to detect staleness", "expected_files": ["knowledge/SKILL.md"], "expected_phrases": ["staleness", "modification time", "stat", "indexed"]}
+{"id": "q04", "category": "architectural", "query": "which skill ingests 3GPP specs into a vector store", "expected_files": ["3gpp/SKILL.md"], "expected_phrases": ["3gpp", "RAG", "Endor", "Qdrant"]}
+{"id": "q05", "category": "architectural", "query": "where is the gauntlet 11-stage pipeline defined", "expected_files": ["gauntlet/SKILL.md"], "expected_phrases": ["11-stage", "gauntlet", "pipeline"]}
+{"id": "q06", "category": "behavior", "query": "what is the rule for AskUserQuestion in brainstorm", "expected_files": ["brainstorm/SKILL.md"], "expected_phrases": ["AskUserQuestion", "menu-driven", "options"]}
+{"id": "q07", "category": "behavior", "query": "how does reader handle files larger than 20000 lines", "expected_files": ["reader/SKILL.md"], "expected_phrases": ["20,000", "Dual Engine", "Direct Read", "size check"]}
+{"id": "q08", "category": "symbol_lookup", "query": "what format does the knowledge graph use for function level entries", "expected_files": ["knowledge/SKILL.md"], "expected_phrases": ["functionName", "Purpose", "Params", "Returns", "Calls"]}
+{"id": "q09", "category": "behavior", "query": "what are the parallel subagent rate limit rules in reader", "expected_files": ["reader/SKILL.md"], "expected_phrases": ["429", "wait 4 minutes", "concurrent", "wave"]}
+{"id": "q10", "category": "negative", "query": "does reader skill support OAuth2 authentication", "expected_files": [], "expected_phrases": []}

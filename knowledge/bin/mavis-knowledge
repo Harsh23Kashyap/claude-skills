@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Entry point for the knowledge skill's CLI.
+#
+# Lives in the skill (not on the user's PATH) so the whole implementation
+# stays self-contained under ~/.claude/skills/knowledge/.
+#
+# Usage:
+#   ~/.claude/skills/knowledge/bin/mavis-knowledge status
+#   ~/.claude/skills/knowledge/bin/mavis-knowledge search "..."
+#
+# Or symlink it into ~/.local/bin (one-time, done automatically on first
+# run if ~/.local/bin exists):
+#   mavis-knowledge doctor          # shows symlink status
+#   mavis-knowledge install         # explicit install / re-bootstrap
+#
+# First run: if deps are missing, the skill installs them automatically.
+# Set MAVIS_KNOWLEDGE_SKIP_INSTALL=1 to skip the auto-install.
+
+set -euo pipefail
+
+# Resolve the bin script's real path, even if invoked via a symlink
+# (e.g. ~/.local/bin/mavis-knowledge -> this file).
+SCRIPT_REAL="$(realpath "${BASH_SOURCE[0]}")"
+SKILL_DIR="$(cd "$(dirname "$(dirname "$SCRIPT_REAL")")" && pwd)"
+SCRIPTS_DIR="$SKILL_DIR/scripts"
+
+# Add the scripts dir to PYTHONPATH so `python -m mavis_knowledge` can find
+# the package. This is the whole point: no pip install needed for the
+# package itself — only for its dependencies.
+export PYTHONPATH="$SCRIPTS_DIR${PYTHONPATH:+:$PYTHONPATH}"
+
+# Pick a Python. Prefer python3.11 (we know it works); fall back to python3.
+if command -v python3.11 >/dev/null 2>&1; then
+    PY=python3.11
+elif command -v python3 >/dev/null 2>&1; then
+    PY=python3
+else
+    echo "error: no Python found on PATH." >&2
+    exit 1
+fi
+
+# Bootstrap: install missing deps + ensure ~/.local/bin symlink.
+# This is a no-op on subsequent runs.
+exec "$PY" -c "
+import sys
+sys.path.insert(0, '$SCRIPTS_DIR')
+from mavis_knowledge import bootstrap
+bootstrap.ensure_deps(full=True, allow_install=True)
+bootstrap.ensure_symlink()
+# Hand off to the CLI
+from mavis_knowledge.cli import main
+sys.exit(main(sys.argv[1:]))
+" "$@"

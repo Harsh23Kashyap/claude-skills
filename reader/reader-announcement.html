@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Team: /reader is ready 📖</title>
+<style>
+:root { --font-scale: 1; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #F0EBFF; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif; }
+@media print {
+  #ui-toolbar, #ui-edit-bar, #ui-editor-modal { display: none !important; }
+  body { max-width: 100% !important; margin: 0 !important; }
+  * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+}
+.code-wrapper { position: relative; }
+.code-wrapper:hover .copy-btn { opacity: 1; }
+</style>
+</head>
+<body>
+
+<main id="ui-content">
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F0EBFF;padding:32px 16px;">
+<tr><td align="center">
+<table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;">
+
+  <!-- Gradient header strip -->
+  <tr>
+    <td style="background:linear-gradient(135deg,#FF6B9D 0%,#C44DFF 40%,#4D79FF 80%,#00C9FF 100%);border-radius:16px 16px 0 0;padding:7px 0;font-size:0;line-height:0;">&nbsp;</td>
+  </tr>
+
+  <!-- White card -->
+  <tr>
+    <td style="background:#FFFFFF;padding:44px 44px 38px;">
+
+      <!-- Icon + eyebrow -->
+      <div style="font-size:44px;line-height:1;margin-bottom:14px;">📖</div>
+      <div style="display:inline-block;background:#F0EBFF;border:1px solid #C9A8FF;border-radius:100px;padding:5px 15px;font-size:calc(11px * var(--font-scale));font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#7020D0;margin-bottom:18px;">Claude Code Skill</div>
+
+      <!-- Title -->
+      <div style="font-size:calc(30px * var(--font-scale));font-weight:800;color:#1A1A2E;letter-spacing:-0.02em;line-height:1.15;margin-bottom:14px;">
+        Hi team — introducing<br><span style="color:#7030E0;">/reader</span>
+      </div>
+
+      <div style="font-size:calc(13px * var(--font-scale));color:#7A7A9A;line-height:1.6;margin-bottom:8px;font-style:italic;">I have been using this for over 7 months personally — it's the skill I reach for the most. Feels mature enough to share with everyone.</div>
+
+      <div style="font-size:calc(15px * var(--font-scale));color:#4A4A6A;line-height:1.75;margin-bottom:30px;">
+        One slash command reads <strong style="color:#1A1A2E;">everything</strong>. PDFs, code, Webex meetings, Confluence, Radar, crash dumps, archives — <strong style="color:#1A1A2E;">80+ formats</strong>. You don't need to know which MCP does what. <em>Just ask <code style="background:#F0EBFF;padding:2px 7px;border-radius:5px;font-family:'SF Mono',monospace;font-size:calc(13px * var(--font-scale));color:#7020D0;">/reader</code>.</em>
+      </div>
+
+      <!-- 6 Feature pills -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:30px;">
+        <tr>
+          <td align="center" style="padding:4px;">
+            <table cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="background:#FFF5E6;border-radius:10px;padding:12px 10px;text-align:center;min-width:82px;">
+                <div style="font-size:20px;margin-bottom:5px;">📄</div>
+                <div style="font-size:calc(10px * var(--font-scale));font-weight:700;color:#C05010;text-transform:uppercase;letter-spacing:0.06em;">Files</div>
+                <div style="font-size:calc(10px * var(--font-scale));color:#8A5030;margin-top:2px;">80+ formats</div>
+              </td>
+            </tr></table>
+          </td>
+          <td align="center" style="padding:4px;">
+            <table cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="background:#EEF4FF;border-radius:10px;padding:12px 10px;text-align:center;min-width:82px;">
+                <div style="font-size:20px;margin-bottom:5px;">🌐</div>
+                <div style="font-size:calc(10px * var(--font-scale));font-weight:700;color:#1050C0;text-transform:uppercase;letter-spacing:0.06em;">URLs</div>
+                <div style="font-size:calc(10px * var(--font-scale));color:#3060A0;margin-top:2px;">+ Confluence</div>
+              </td>
+            </tr></table>
+          </td>
+          <td align="center" style="padding:4px;">
+            <table cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="background:#FFEEF8;border-radius:10px;padding:12px 10px;text-align:center;min-width:82px;">
+                <div style="font-size:20px;margin-bottom:5px;">🎥</div>
+                <div style="font-size:calc(10px * var(--font-scale));font-weight:700;color:#C020A0;text-transform:uppercase;letter-spacing:0.06em;">Webex</div>
+                <div style="font-size:calc(10px * var(--font-scale));color:#902080;margin-top:2px;">transcripts</div>
+              </td>
+            </tr></table>
+          </td>
+          <td align="center" style="padding:4px;">
+            <table cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="background:#FFF0F0;border-radius:10px;padding:12px 10px;text-align:center;min-width:82px;">
+                <div style="font-size:20px;margin-bottom:5px;">🐛</div>
+                <div style="font-size:calc(10px * var(--font-scale));font-weight:700;color:#B03010;text-transform:uppercase;letter-spacing:0.06em;">Radar</div>
+                <div style="font-size:calc(10px * var(--font-scale));color:#803010;margin-top:2px;">tickets</div>
+              </td>
+            </tr></table>
+          </td>
+          <td align="center" style="padding:4px;">
+            <table cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="background:#F0FFF5;border-radius:10px;padding:12px 10px;text-align:center;min-width:82px;">
+                <div style="font-size:20px;margin-bottom:5px;">🔍</div>
+                <div style="font-size:calc(10px * var(--font-scale));font-weight:700;color:#107840;text-transform:uppercase;letter-spacing:0.06em;">Code</div>
+                <div style="font-size:calc(10px * var(--font-scale));color:#308050;margin-top:2px;">symbol search</div>
+              </td>
+            </tr></table>
+          </td>
+          <td align="center" style="padding:4px;">
+            <table cellpadding="0" cellspacing="0" border="0"><tr>
+              <td style="background:#F5EEFF;border-radius:10px;padding:12px 10px;text-align:center;min-width:82px;">
+                <div style="font-size:20px;margin-bottom:5px;">💥</div>
+                <div style="font-size:calc(10px * var(--font-scale));font-weight:700;color:#7020C0;text-transform:uppercase;letter-spacing:0.06em;">Crash</div>
+                <div style="font-size:calc(10px * var(--font-scale));color:#5020A0;margin-top:2px;">.ips / .acp</div>
+              </td>
+            </tr></table>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Divider -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:28px;">
+        <tr><td style="border-top:2px dashed #E0D8FF;font-size:0;line-height:0;">&nbsp;</td></tr>
+      </table>
+
+      <!-- Install -->
+      <div style="font-size:calc(16px * var(--font-scale));font-weight:800;color:#1A1A2E;margin-bottom:8px;">📦 Install — 2 steps</div>
+      <div style="font-size:calc(14px * var(--font-scale));color:#5A5A7A;margin-bottom:16px;line-height:1.6;">Download the zip from Box, then unzip into your <code style="background:#F0EBFF;padding:2px 7px;border-radius:5px;font-family:'SF Mono',monospace;font-size:calc(13px * var(--font-scale));color:#7020D0;">~/.claude/skills/</code> folder.</div>
+
+      <!-- Download button -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:14px;">
+        <tr>
+          <td align="center">
+            <a href="https://apple.box.com/s/x420aaww4lpsp59wsgn8kuu2oo5kz17t" target="_blank"
+               style="display:inline-block;background:linear-gradient(135deg,#8040FF 0%,#5020C0 100%);color:#FFFFFF;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:calc(15px * var(--font-scale));font-weight:700;padding:14px 36px;border-radius:10px;letter-spacing:-0.01em;box-shadow:0 4px 16px rgba(112,32,208,0.35);">
+              &#8595;&nbsp; Download reader.zip from Box
+            </a>
+          </td>
+        </tr>
+      </table>
+      <div style="font-size:calc(11px * var(--font-scale));color:#A090C0;text-align:center;margin-bottom:18px;">Requires Apple Connect sign-in &nbsp;·&nbsp; 445 MB (includes Whisper model)</div>
+
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:10px;">
+        <tr>
+          <td style="background:#F8F4FF;border:1px solid #D0B8FF;border-radius:10px;padding:16px 20px;border-left:4px solid #8040FF;">
+            <div style="font-family:'SF Mono',SFMono-Regular,Menlo,monospace;font-size:calc(12px * var(--font-scale));line-height:2;color:#2A1A4A;">
+              <span style="color:#8060B0;"># Unzip the reader skill</span><br>
+              <span style="color:#4040C0;">unzip</span> <span style="color:#207040;">reader.zip</span> <span style="color:#4040C0;">-d</span> <span style="color:#207040;">~/.claude/skills/</span><br>
+              <br>
+              <span style="color:#8060B0;"># First-time setup (~2 min)</span><br>
+              <span style="color:#8020A0;">/reader</span> <span style="color:#207040;">--setup</span>
+            </div>
+          </td>
+        </tr>
+      </table>
+      <div style="font-size:calc(12px * var(--font-scale));color:#8A8AAA;margin-bottom:28px;line-height:1.6;">Setup installs the Python venv, checks system tools, and guides you through MCP connections. Menu-driven, takes about 2 minutes.</div>
+
+      <!-- Divider -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:28px;">
+        <tr><td style="border-top:2px dashed #E0D8FF;font-size:0;line-height:0;">&nbsp;</td></tr>
+      </table>
+
+      <!-- Commands -->
+      <div style="font-size:calc(16px * var(--font-scale));font-weight:800;color:#1A1A2E;margin-bottom:14px;">⌨️ Commands</div>
+
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-radius:10px;overflow:hidden;border:1px solid #E0D8FF;margin-bottom:28px;">
+        <tr style="background:#F8F4FF;">
+          <td style="padding:9px 14px;font-size:calc(11px * var(--font-scale));font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#8040C0;border-bottom:1px solid #E0D8FF;width:52%;">Command</td>
+          <td style="padding:9px 14px;font-size:calc(11px * var(--font-scale));font-weight:700;text-transform:uppercase;letter-spacing:0.07em;color:#8040C0;border-bottom:1px solid #E0D8FF;">What it does</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#6020C0;border-bottom:1px solid #F4F0FF;">/reader file.pdf</td>
+          <td style="padding:11px 14px;font-size:calc(13px * var(--font-scale));color:#4A4A6A;border-bottom:1px solid #F4F0FF;">Summarize any file (80+ formats)</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#6020C0;border-bottom:1px solid #F4F0FF;">/reader file.pdf --deep "question"</td>
+          <td style="padding:11px 14px;font-size:calc(13px * var(--font-scale));color:#4A4A6A;border-bottom:1px solid #F4F0FF;">Deep analysis with page citations</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#6020C0;border-bottom:1px solid #F4F0FF;">/reader dir/</td>
+          <td style="padding:11px 14px;font-size:calc(13px * var(--font-scale));color:#4A4A6A;border-bottom:1px solid #F4F0FF;">Read entire directory recursively</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#6020C0;border-bottom:1px solid #F4F0FF;">/reader https://confluence.sd...</td>
+          <td style="padding:11px 14px;font-size:calc(13px * var(--font-scale));color:#4A4A6A;border-bottom:1px solid #F4F0FF;">Read Confluence pages directly</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#6020C0;border-bottom:1px solid #F4F0FF;">/reader rdar://12345678</td>
+          <td style="padding:11px 14px;font-size:calc(13px * var(--font-scale));color:#4A4A6A;border-bottom:1px solid #F4F0FF;">Read any Radar ticket</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#6020C0;border-bottom:1px solid #F4F0FF;">/reader meeting.mp4</td>
+          <td style="padding:11px 14px;font-size:calc(13px * var(--font-scale));color:#4A4A6A;border-bottom:1px solid #F4F0FF;">Transcribe audio &amp; video to text</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#6020C0;border-bottom:1px solid #F4F0FF;">/reader https://appleinc.webex.com/...</td>
+          <td style="padding:11px 14px;font-size:calc(13px * var(--font-scale));color:#4A4A6A;border-bottom:1px solid #F4F0FF;">Download .mp4 first, then /reader meeting.mp4</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#6020C0;border-bottom:1px solid #F4F0FF;">/reader --health</td>
+          <td style="padding:11px 14px;font-size:calc(13px * var(--font-scale));color:#4A4A6A;border-bottom:1px solid #F4F0FF;">Check all deps + MCP connectivity</td>
+        </tr>
+        <tr>
+          <td style="padding:11px 14px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#6020C0;">/reader --help</td>
+          <td style="padding:11px 14px;font-size:calc(13px * var(--font-scale));color:#4A4A6A;">Full command reference</td>
+        </tr>
+      </table>
+
+      <!-- Apple-native + coming soon callouts -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:16px;">
+        <tr>
+          <td style="background:linear-gradient(135deg,#FFFBEA,#FFF8DC);border:1px solid #F5C842;border-radius:10px;padding:18px 20px;">
+            <div style="font-size:calc(14px * var(--font-scale));font-weight:700;color:#8A6000;margin-bottom:8px;">🍎 &nbsp;Finally reads Apple-native files</div>
+            <div style="font-size:calc(13px * var(--font-scale));color:#6A5010;line-height:1.65;"><strong style="color:#7A5010;">.pages, .numbers, .key</strong> — iWork files that Claude could never read before. Reader exports them silently using AppleScript and reads the full content. Your <code style="background:#FFF3C0;padding:1px 6px;border-radius:4px;font-family:'SF Mono',monospace;font-size:calc(12px * var(--font-scale));color:#8A6000;">design.pages</code>, budget spreadsheets, and Keynote decks are finally readable.</div>
+          </td>
+        </tr>
+      </table>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:28px;">
+        <tr>
+          <td style="background:#F5F0FF;border:1px solid #D0B8FF;border-radius:10px;padding:16px 20px;">
+            <div style="font-size:calc(13px * var(--font-scale));font-weight:700;color:#5A20B0;margin-bottom:6px;">🔜 &nbsp;Coming soon — pending Apple approval</div>
+            <div style="font-size:calc(12px * var(--font-scale));color:#5A4A7A;line-height:1.65;"><strong>Webex MCP</strong> (direct meeting API, speaker labels), <strong>Slack MCP</strong> (channels + threads), <strong>Mail MCP</strong> (email threads). Until then: download Webex recordings as .mp4 → <code style="background:#EDE0FF;padding:1px 6px;border-radius:4px;font-family:'SF Mono',monospace;font-size:calc(11px * var(--font-scale));color:#5A20B0;">/reader meeting.mp4</code> transcribes locally.</div>
+          </td>
+        </tr>
+      </table>
+
+      <!-- Divider -->
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-bottom:24px;">
+        <tr><td style="border-top:2px dashed #E0D8FF;font-size:0;line-height:0;">&nbsp;</td></tr>
+      </table>
+
+      <!-- Sign-off -->
+      <div style="font-size:calc(14px * var(--font-scale));color:#4A4A6A;line-height:1.75;">
+        Full usage guide attached as PDF. Also try <code style="background:#F0EBFF;padding:2px 7px;border-radius:5px;font-family:'SF Mono',monospace;font-size:calc(13px * var(--font-scale));color:#7020D0;">/reader --help</code> directly in Claude Code for the live command reference.<br><br>
+        Reach out if you have questions or run into issues.<br><br>
+        Regards,<br>
+        <strong style="color:#1A1A2E;">Harsh</strong>
+      </div>
+
+    </td>
+  </tr>
+
+  <!-- Gradient footer -->
+  <tr>
+    <td style="background:linear-gradient(135deg,#FF6B9D 0%,#C44DFF 40%,#4D79FF 80%,#00C9FF 100%);border-radius:0 0 16px 16px;padding:7px 0;font-size:0;line-height:0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td style="background:#F0EBFF;border-radius:0 0 16px 16px;padding:16px 44px;">
+      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+        <tr>
+          <td style="font-family:'SF Mono',monospace;font-size:calc(11px * var(--font-scale));color:#A090C0;">/reader · v2.0</td>
+          <td align="right" style="font-size:calc(11px * var(--font-scale));color:#A090C0;">~/.claude/skills/reader/</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+</table>
+</td></tr>
+</table>
+</main>
+
+<!-- WYSIWYG Edit Bar -->
+<div id="ui-edit-bar" style="display:none;position:fixed;top:0;left:0;right:0;z-index:10000;padding:10px 20px;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);flex-direction:column;gap:8px;font-family:system-ui,sans-serif;box-shadow:0 1px 3px rgba(0,0,0,0.08);border-bottom:1px solid rgba(0,0,0,0.06);">
+  <div style="display:flex;align-items:center;justify-content:space-between;">
+    <span style="color:#1A2B3D;font-size:13px;font-weight:600;">Edit Mode</span>
+    <div style="display:flex;gap:6px;">
+      <button onclick="saveEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#34C759;color:#FFF;">Save</button>
+      <button onclick="downloadEdits()" style="padding:5px 12px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer;background:#007AFF;color:#FFF;">Download</button>
+      <button onclick="cancelEdits()" style="padding:5px 12px;border-radius:6px;border:1px solid #E5E7EB;font-size:12px;font-weight:600;cursor:pointer;background:#FFF;color:#374151;">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="ui-editor-modal" style="display:none;position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,0.5);backdrop-filter:blur(4px);font-family:system-ui,sans-serif;">
+  <div style="position:absolute;inset:16px;background:#1E1E2E;border-radius:12px;display:flex;flex-direction:column;overflow:hidden;">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:#181825;border-bottom:1px solid rgba(255,255,255,0.08);">
+      <span style="color:#CDD6F4;font-size:13px;font-weight:600;">Source Editor</span>
+      <div style="display:flex;gap:8px;">
+        <button onclick="saveSource()" style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;background:#A6E3A1;color:#1E1E2E;">Apply</button>
+        <button onclick="closeSourceEditor()" style="padding:6px 14px;border-radius:6px;border:none;font-size:13px;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.06);color:#CDD6F4;">Close</button>
+      </div>
+    </div>
+    <div style="flex:1;overflow:hidden;position:relative;">
+      <textarea id="editor-area" spellcheck="false" style="width:100%;height:100%;resize:none;border:none;outline:none;padding:16px;font-family:'SF Mono',monospace;font-size:13px;line-height:1.6;background:#1E1E2E;color:#CDD6F4;tab-size:2;white-space:pre;overflow:auto;box-sizing:border-box;"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- Floating toolbar -->
+<div id="ui-toolbar" style="position:fixed;bottom:16px;right:16px;z-index:9999;display:flex;align-items:center;gap:2px;background:rgba(112,32,208,0.08);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:4px 6px;border-radius:100px;font-family:system-ui,sans-serif;user-select:none;cursor:grab;touch-action:none;border:1px solid rgba(112,32,208,0.15);">
+  <button onclick="adjSize(-0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:#7020D0;display:flex;align-items:center;justify-content:center;" title="Smaller">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14"/></svg>
+  </button>
+  <span id="size-label" style="font-size:11px;font-weight:600;min-width:32px;text-align:center;opacity:0.5;pointer-events:none;color:#7020D0;">100%</span>
+  <button onclick="adjSize(0.1)" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:#7020D0;display:flex;align-items:center;justify-content:center;" title="Larger">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+  <div style="width:1px;height:16px;background:#7020D0;opacity:0.2;margin:0 2px;"></div>
+  <button onclick="openEditor()" id="edit-btn" style="width:30px;height:30px;border:none;border-radius:50%;background:transparent;cursor:pointer;color:#7020D0;display:flex;align-items:center;justify-content:center;" title="Edit (Ctrl+E)">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  </button>
+  <div style="padding:0 4px;cursor:grab;opacity:0.3;display:flex;align-items:center;color:#7020D0;">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="6" cy="14" r="2"/><circle cx="14" cy="14" r="2"/><circle cx="6" cy="22" r="2"/><circle cx="14" cy="22" r="2"/></svg>
+  </div>
+</div>
+
+<script>
+let fs = parseFloat(localStorage.getItem('ui-font-scale') || '1');
+document.documentElement.style.setProperty('--font-scale', fs);
+document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+function adjSize(d) {
+  fs = Math.max(0.5, Math.min(2.5, +(fs + d).toFixed(1)));
+  document.documentElement.style.setProperty('--font-scale', fs);
+  document.getElementById('size-label').textContent = Math.round(fs * 100) + '%';
+  localStorage.setItem('ui-font-scale', fs);
+}
+(function() {
+  const el = document.getElementById('ui-toolbar');
+  let dragging = false, startX, startY, elX, elY;
+  const saved = JSON.parse(localStorage.getItem('ui-toolbar-pos') || 'null');
+  if (saved) applyPos(saved);
+  function applyPos(p) {
+    el.style.transition = 'none';
+    el.style.top = p.top != null ? p.top + 'px' : 'auto';
+    el.style.bottom = p.bottom != null ? p.bottom + 'px' : 'auto';
+    el.style.left = p.left != null ? p.left + 'px' : 'auto';
+    el.style.right = p.right != null ? p.right + 'px' : 'auto';
+    void el.offsetHeight; el.style.transition = '';
+  }
+  function snapToCorner() {
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    const pos = {};
+    if (cy < innerHeight / 2) { pos.top = 16; pos.bottom = null; } else { pos.bottom = 16; pos.top = null; }
+    if (cx < innerWidth / 2) { pos.left = 16; pos.right = null; } else { pos.right = 16; pos.left = null; }
+    el.style.transition = 'all 0.3s cubic-bezier(0.25,0.46,0.45,0.94)';
+    applyPos(pos); localStorage.setItem('ui-toolbar-pos', JSON.stringify(pos));
+  }
+  el.addEventListener('pointerdown', function(e) {
+    if (e.target.tagName === 'BUTTON') return;
+    dragging = true; el.style.cursor = 'grabbing'; el.style.transition = 'none';
+    const r = el.getBoundingClientRect();
+    startX = e.clientX; startY = e.clientY; elX = r.left; elY = r.top;
+    el.setPointerCapture(e.pointerId);
+  });
+  window.addEventListener('pointermove', function(e) {
+    if (!dragging) return;
+    el.style.top = (elY + e.clientY - startY) + 'px'; el.style.bottom = 'auto';
+    el.style.left = (elX + e.clientX - startX) + 'px'; el.style.right = 'auto';
+  });
+  window.addEventListener('pointerup', function() { if (!dragging) return; dragging = false; el.style.cursor = 'grab'; snapToCorner(); });
+})();
+let isEditing = false, editSnapshot = '';
+function openEditor() {
+  if (isEditing) { cancelEdits(); return; }
+  isEditing = true;
+  const c = document.getElementById('ui-content');
+  editSnapshot = c.innerHTML; c.contentEditable = 'true';
+  c.style.outline = '2px dashed rgba(112,32,208,0.3)'; c.style.outlineOffset = '-2px';
+  document.getElementById('ui-edit-bar').style.display = 'flex';
+  document.getElementById('edit-btn').style.background = 'rgba(112,32,208,0.15)';
+}
+function saveEdits() {
+  const c = document.getElementById('ui-content');
+  c.contentEditable = 'false'; c.style.outline = ''; c.style.outlineOffset = '';
+  document.getElementById('ui-edit-bar').style.display = 'none';
+  document.getElementById('edit-btn').style.background = 'transparent';
+  editSnapshot = ''; isEditing = false;
+}
+function cancelEdits() {
+  const c = document.getElementById('ui-content');
+  c.innerHTML = editSnapshot; c.contentEditable = 'false'; c.style.outline = ''; c.style.outlineOffset = '';
+  document.getElementById('ui-edit-bar').style.display = 'none';
+  document.getElementById('edit-btn').style.background = 'transparent';
+  isEditing = false;
+}
+function downloadEdits() {
+  const c = document.getElementById('ui-content');
+  const s = document.querySelector('head style');
+  const html = '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="UTF-8">\n<title>' + document.title + '</title>\n<style>\n' + (s ? s.textContent : '') + '\n</style>\n</head>\n<body>\n' + c.innerHTML + '\n</body>\n</html>';
+  const blob = new Blob([html], {type: 'text/html'});
+  const url = URL.createObjectURL(blob); const a = document.createElement('a');
+  a.href = url; a.download = 'reader-announcement.html'; a.click(); URL.revokeObjectURL(url);
+}
+function openSourceEditor() {
+  document.getElementById('editor-area').value = document.getElementById('ui-content').innerHTML;
+  document.getElementById('ui-editor-modal').style.display = 'block';
+}
+function closeSourceEditor() { document.getElementById('ui-editor-modal').style.display = 'none'; }
+function saveSource() {
+  document.getElementById('ui-content').innerHTML = document.getElementById('editor-area').value;
+  closeSourceEditor();
+}
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'e') { e.preventDefault(); openEditor(); }
+  if (e.key === 'Escape') { if (isEditing) { cancelEdits(); return; } closeSourceEditor(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === '0') { e.preventDefault(); fs = 1; adjSize(0); }
+});
+</script>
+</body>
+</html>
