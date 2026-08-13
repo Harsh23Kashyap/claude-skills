@@ -1310,3 +1310,6 @@ The humanizer both reads AND writes to voice-profile:
 - **Writes:** when chunk rejections reveal consistent preferences
   - Only append, never overwrite existing observations
   - Format: `- [humanizer] User keeps [pattern] — [inferred reason]`
+
+
+

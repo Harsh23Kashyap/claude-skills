@@ -505,3 +505,11 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+<!-- BEGIN OFFICE ADDITIONS office:/Users/harshkashyap/Downloads/skills @ 2026-08-13 (reader-index.py) -->
+        lang = Language(mod.language())
+        # One chunk per symbol
+        for sym in symbols:
+                "chunk_index": sym.line_start,
+<!-- END OFFICE ADDITIONS -->

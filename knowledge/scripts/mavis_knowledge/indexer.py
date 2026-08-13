@@ -239,3 +239,6 @@ def run_index(workspace: Path, full: bool = True, *, progress=None) -> dict:
         "chunks": chunks_total,
         "errors": errors,
     }
+
+
+

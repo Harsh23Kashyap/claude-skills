@@ -428,3 +428,16 @@ Output from post-hoc analyzer. Located at `<grading-dir>/analysis.json`.
   }
 }
 ```
+
+
+<!-- BEGIN OFFICE ADDITIONS office:/Users/harshkashyap/Downloads/skills @ 2026-08-13 (schemas.md) -->
+      "read": 5,
+      "write": 2,
+      "shell": 8
+    "read": 5,
+    "write": 3,
+    "shell": 8,
+    "glob": 2,
+    "grep": 0
+    "executor_model": "model-name",
+<!-- END OFFICE ADDITIONS -->

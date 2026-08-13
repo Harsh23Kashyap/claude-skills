@@ -583,3 +583,10 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+<!-- BEGIN OFFICE ADDITIONS office:/Users/harshkashyap/Downloads/skills @ 2026-08-13 (reader-store.py) -->
+            "INSERT OR REPLACE INTO documents(path,filename,file_hash,file_type,"
+            "page_count,line_count,toc_json,metadata_json) VALUES(?,?,?,?,?,?,?,?)",
+        return cur.lastrowid
+<!-- END OFFICE ADDITIONS -->

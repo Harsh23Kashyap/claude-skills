@@ -217,6 +217,18 @@ Run the **Maintainer Voice Gate** and **Comment Gate** before creating the issue
 
 Wait until the issue has been successfully created before beginning implementation.
 
+### When `gh issue create` is blocked on the current repo
+
+If `gh issue create` fails because the current repo has issues disabled, has no `upstream` remote, or any other blocker — do not try to file the issue on another repository. The new-issue path's scope rule is hard: the current Git repository is the entire world. Filing elsewhere breaks that constraint.
+
+Instead, capture the issue motivation in a "Note on issue tracking" section of the PR body. The section should state:
+
+- Why the issue could not be filed (issues disabled, no upstream, etc.).
+- The motivation, design, and acceptance criteria that would have been in the issue body.
+- A one-line forward-look: "If this is forwarded upstream, the maintainers may want to file a tracking issue first and link this PR to it."
+
+This keeps the new-issue path complete: the motivation, design, and acceptance criteria still exist in writing, just in the PR body instead of a separate issue.
+
 ---
 
 ## Phase 5 — Implementation

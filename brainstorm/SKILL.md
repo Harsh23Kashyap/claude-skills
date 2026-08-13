@@ -364,3 +364,6 @@ Even when the user didn't use `--deep`, suggest it when:
 - The user says "I'm not sure what I want" or "explore options"
 - The request could be solved 5+ completely different ways
 - Previous brainstorm-history shows the user revisited this topic (sign the first approach wasn't right)
+
+
+

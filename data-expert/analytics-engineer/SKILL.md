@@ -309,3 +309,6 @@ python scripts/quality_scorer.py --model fct_orders
 - **Data Analyst** (`data-expert/data-analyst`): Writes ad-hoc queries against mart models; reports data quality issues back to the analytics engineer.
 - **MLOps Engineer** (`data-expert/ml-ops-engineer`): Feature engineering pipelines may depend on intermediate or mart models as upstream inputs.
 - **CI/CD Workflows** (`templates/`): Slim CI patterns (`state:modified+`) integrate into GitHub Actions or similar runners for automated PR validation.
+
+
+

@@ -874,3 +874,11 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+<!-- BEGIN OFFICE ADDITIONS office:/Users/harshkashyap/Downloads/skills @ 2026-08-13 (image_gen.py) -->
+            "Downscaling requires Pillow in the selected local Python environment; select an environment that already provides it, then re-run."
+        _die("openai SDK is unavailable in the selected local Python environment; select an environment that already provides it.")
+            _die("openai SDK is unavailable in the selected local Python environment; select an environment that already provides it.")
+            "AsyncOpenAI is unavailable in the selected local openai SDK; select a compatible local environment."
+<!-- END OFFICE ADDITIONS -->

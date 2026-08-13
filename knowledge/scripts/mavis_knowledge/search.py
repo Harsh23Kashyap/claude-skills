@@ -170,3 +170,6 @@ def run_search(query: str, top_k: int, workspace: str | None) -> int:
         t.add_row(f"{h.score:.4f}", h.file, f"{h.start_line}-{h.end_line}", snippet)
     Console().print(t)
     return 0
+
+
+

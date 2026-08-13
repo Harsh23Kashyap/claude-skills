@@ -141,3 +141,6 @@ def run_register(workspace: str | None) -> int:
         map_path.write_text(gen_map(ws))
         console.print(f"[green]refreshed:[/green] {map_path}")
     return 0
+
+
+

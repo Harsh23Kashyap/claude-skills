@@ -239,3 +239,6 @@ python scripts/metric_validator.py --definitions metrics.json --json
 - **Product Team** (`product-team/`): Defines product KPIs and user-facing analytics requirements.
 - **C-Level Advisor** (`c-level-advisor/`): Executive dashboards translate strategic objectives into measurable KPIs.
 - **Finance** (`finance/`): Financial KPIs (MRR, CAC, LTV) require alignment between BI dashboards and finance team definitions.
+
+
+

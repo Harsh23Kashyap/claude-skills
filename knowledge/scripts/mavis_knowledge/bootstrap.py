@@ -173,3 +173,6 @@ def run_install() -> int:
     if sym:
         console.print(f"[green]symlink:[/green] {sym}")
     return 0
+
+
+

@@ -12,3 +12,10 @@ dependencies:
       description: "Linear MCP server"
       transport: "streamable_http"
       url: "https://mcp.linear.app/mcp"
+
+
+<!-- BEGIN OFFICE ADDITIONS office:/Users/harshkashyap/Downloads/skills @ 2026-08-13 (openai.yaml) -->
+  display_name: "Linear planning"
+  short_description: "Draft issue and project updates from local exports"
+  default_prompt: "Review the supplied local export and prepare a clear manual triage or update draft."
+<!-- END OFFICE ADDITIONS -->

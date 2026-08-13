@@ -226,3 +226,6 @@ python scripts/report_generator.py --file data.csv --group-by region --format ma
 - **Data Scientist** (`data-expert/data-scientist`): Complex findings requiring predictive modeling or causal inference are handed off to data science.
 - **Product Team** (`product-team/`): Product managers consume funnel and cohort analyses for feature prioritization.
 - **Business Growth** (`business-growth/`): Revenue and customer health analyses inform growth strategy.
+
+
+

@@ -99,3 +99,6 @@ if __name__ == "__main__":
     valid, message = validate_skill(sys.argv[1])
     print(message)
     sys.exit(0 if valid else 1)
+
+
+

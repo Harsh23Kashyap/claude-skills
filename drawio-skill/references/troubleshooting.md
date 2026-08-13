@@ -61,3 +61,6 @@ cmd.exe /c start "" "$(wslpath -w "$TMP")"
 
 On native Windows the same `.url`-file trick applies (`start "" "%TEMP%\d.url"`).
 On macOS/Linux just `open "$URL"` / `xdg-open "$URL"` — no workaround needed.
+
+
+

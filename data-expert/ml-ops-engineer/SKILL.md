@@ -284,3 +284,6 @@ python scripts/pipeline_validator.py --pipeline pipeline.json --json
 - **Engineering** (`engineering/senior-ml-engineer`): Collaborates on model architecture optimization for serving constraints (latency, memory, GPU).
 - **Infrastructure** (`engineering/`): Kubernetes configurations, autoscaling policies, and CI/CD workflows are co-managed with platform engineering.
 - **Business Intelligence** (`data-expert/business-intelligence`): Model predictions may feed into BI dashboards; monitoring metrics are surfaced in operational dashboards.
+
+
+

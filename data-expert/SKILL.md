@@ -137,3 +137,9 @@ Always respond in this structure:
 - `ml-ops-engineer/SKILL.md`
 
 Read only the needed specialist files for the current request. For cross-domain tasks, read all relevant specialist files before finalizing the plan.
+
+
+<!-- BEGIN OFFICE ADDITIONS office:/Users/harshkashyap/Downloads/skills @ 2026-08-13 (SKILL.md) -->
+description: Routes analytics work to data analysis, data science, business intelligence, analytics engineering, or MLOps guidance. Use for cross-domain data work or when the appropriate specialty is unclear.
+1. Ask one concise normal chat question for menu-style clarification.
+<!-- END OFFICE ADDITIONS -->

@@ -833,3 +833,8 @@ Note: instruction message has informal-mode typos ("feayture", "disbaled"), but 
 - **Hypothesis-validation pattern:** states a chain of reasoning verbally ("so maybe X happened, so Y didn't come, so Z is missing"), ends with "is it right?" or "right?" — wants validation, not just agreement. Expects Claude to check the hypothesis against actual data before confirming.
 - **Memory/knowledge saving preference:** when saving to memory or expert knowledge, strip all session-specific debug context (TC names, specific bug details, specific cell numbers). Keep only the generic reusable procedure. User will correct if too much context was included: "Dont put cell 12 and all, we dont need it, we just want how to generate testcase"
 - When humanizer output matches the right tone/length, user sends it verbatim or near-verbatim. No rewrite needed = calibration was correct. Track these as positive signals.
+
+
+<!-- BEGIN OFFICE ADDITIONS office:/Users/harshkashyap/Downloads/skills @ 2026-08-13 (voice-profile.md) -->
+**Language per recipient (not one blanket style):** Hinglish is fine for Rishab and the broader team (tech terms stay in English). But some teammates should get **English-only** — **Vishal Hosakere** (integ-test/Hydra contact) is English-only, no Hinglish. When unsure about a new person, default to English. Wrong language for the reader is itself a tell.
+<!-- END OFFICE ADDITIONS -->

@@ -176,3 +176,9 @@ exiftool -DateTimeOriginal "$FILE"
 - Don't create nesting deeper than 3 levels
 - Don't move files that look active without asking
 - Don't add motivational closing lines to output
+
+
+<!-- BEGIN OFFICE ADDITIONS office:/Users/harshkashyap/Downloads/skills @ 2026-08-13 (SKILL.md) -->
+description: Organise files and folders by analysing a target directory, proposing a logical structure, and executing only after explicit user approval. Never delete files without confirmation.
+- Don't split a set of cross-linked files — files that reference each other by relative path (e.g. an HTML index linking sibling HTMLs, a doc and its companion .md) must move together and stay siblings, or the links break silently. After such a move, grep the moved files for relative paths and fix any that now point wrong, plus references in companion files and memory.
+<!-- END OFFICE ADDITIONS -->

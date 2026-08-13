@@ -431,3 +431,6 @@ List flagged verbose names separately — don't auto-rename.
 - **No two-pass "what makes this AI?" audit** — humanizer does that
 - **No style injection** — clean-slop removes patterns, it doesn't add personality
 - **No auto-renaming variables** — only suggests, user decides
+
+
+

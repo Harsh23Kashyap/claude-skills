@@ -1212,3 +1212,6 @@ Files skipped:
 /reader /path/to/dir/              Summarize all files recursively, grouped by folder
 /reader /path/to/dir/ "question"   Answer a question across all files in the directory
 ```
+
+
+

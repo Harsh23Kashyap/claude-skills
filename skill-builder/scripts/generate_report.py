@@ -323,3 +323,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+<!-- BEGIN OFFICE ADDITIONS office:/Users/harshkashyap/Downloads/skills @ 2026-08-13 (generate_report.py) -->
+        <strong>Optimizing your skill's description.</strong> This page displays local evaluation evidence for different versions of your skill's description. Each row is an iteration — a new description attempt. The columns show test queries: green checkmarks mean the skill triggered correctly (or correctly did not trigger), red crosses mean it got it wrong. The "Train" score shows reviewed examples used to improve the description; the "Test" score shows held-out examples. Apply the best-performing approved description manually with write.
+<!-- END OFFICE ADDITIONS -->

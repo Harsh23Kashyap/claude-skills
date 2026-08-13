@@ -329,3 +329,6 @@ When the user requests a specific diagram type, read `references/diagram-types.m
 | "C4", "system context diagram", "container diagram", "component diagram" | C4 Model |
 
 The diagram-type preset sets **structural** style keywords. If a user style preset is also active (see `## Style Presets`), keep the structural keywords and layer color/font/edge/extras on top — read `references/style-presets.md` → "Interaction with diagram-type presets" for the merge rules.
+
+
+
