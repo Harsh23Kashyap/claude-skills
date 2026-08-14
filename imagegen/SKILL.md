@@ -172,6 +172,7 @@ Asset-type templates (website assets, game assets, wireframes, logo) are consoli
 - **`references/prompting.md`**: prompting principles (structure, constraints/invariants, iteration patterns).
 - **`references/sample-prompts.md`**: copy/paste prompt recipes (generate + edit workflows; examples only).
 - **`references/codex-network.md`**: environment/sandbox/network-approval troubleshooting.
+- **`references/network.md`**: external-call policy and safety — when image data and prompts may be transmitted off-machine. Read this BEFORE running any real API call.
 
 
 

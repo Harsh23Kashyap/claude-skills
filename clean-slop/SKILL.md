@@ -35,6 +35,10 @@ git diff --name-only HEAD 2>/dev/null || git diff --name-only --cached 2>/dev/nu
 
 If no git context, ask the user what to clean.
 
+### Scope: only lines this branch/session introduced
+
+Prefer the branch diff over the whole file: `git diff <base>...HEAD` (three-dot; base is usually `main`/`master` — ask if unsure). Only edit lines introduced in this diff, never pre-existing code. Read the FULL file before editing so removals match the file's existing style, not just the diff hunk. Be conservative: if unsure whether something is slop, leave it. Do NOT refactor or "improve" pre-existing code, and never delete tests.
+
 ### User-specified target
 
 If the user points at a file, directory, or glob — use that instead.
@@ -190,6 +194,14 @@ logger.info("Starting process...")
 # ... actual code ...
 logger.info("Process completed successfully!")
 ```
+
+### 8a. Defensive code that's abnormal for the area
+
+Flag defensive code that is abnormal for that area of the codebase — especially when the codepath is already called by trusted/validated code (the guard is redundant belt-and-suspenders the model added). Report as a suggestion; do not silently remove — the user knows their invariants.
+
+### 8b. `any` / escape-hatch casts
+
+Flag casts to `any` (or `# type: ignore`, `@SuppressWarnings`, `eslint-disable`) added only to dodge a type error the model introduced — these hide the real problem. Report as a suggestion; the fix is the underlying type, not the suppression.
 
 ---
 

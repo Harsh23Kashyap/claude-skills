@@ -173,6 +173,10 @@ git -c core.editor=true commit -m "$(printf 'feat(scope): one-line summary\n\n1.
 
 Pattern A is preferred when the message is >3 bullets or contains quotes/backticks. Pattern B is faster for one-liners but its heredoc wrapper occasionally hangs the shell — if `git commit` does not return within 30s, kill it and switch to Pattern A.
 
+**Minimum commits by file count.** 3+ files → 2+ commits, 5+ → 3+, 10+ → 5+. Split by axis: directory/module, component type (model/service/view), or concern (logic/config/test). Only combine into one commit when: implementation + its direct test; a type definition + its sole consumer; a migration + the model change that needs it.
+
+**Detect the repo's commit style before writing a message.** Run `git log -30 --pretty=format:"%s"` and match it (semantic `type: msg` / plain `Add X` / short `format, lint`) — do not default to conventional commits. For any change spanning 3+ files, print a **COMMIT PLAN** first (per-commit file list + one-line justification) and let the user veto before committing.
+
 **Single-purpose rule, enforced.** One commit = one concern. If the staged diff spans more than one logical change (e.g. "telemetry module" + "frontend styling"), `git reset HEAD` and split. The diff for the commit you're about to make should be readable top-to-bottom in 30 seconds.
 
 ## 5) Branching

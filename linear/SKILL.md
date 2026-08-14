@@ -79,6 +79,29 @@ Documentation & Collaboration: `list_documents`, `get_document`, `search_documen
 - Leverage context: reference prior issues in new requests.
 - Break large updates into smaller batches to avoid rate limits; cache or reuse filters when listing frequently.
 
+## Fallback: local export mode (when MCP is unavailable)
+
+If the Linear MCP isn't available (sandboxed environment, auth failure, or you simply haven't connected it), this skill can still operate from a user-provided local export — the same triage, planning, and update-draft work, just without live workspace calls.
+
+**Inputs:** the user supplies a local export in one of:
+- CSV (Linear's UI export — Issues, Cycles, Projects)
+- JSON (Linear's API export or a saved filter)
+- Markdown (a copied issue list, project page, or a previous triage report)
+
+Plus: team/project context and the intended outcome (triage pass, weekly report, draft updates, etc.).
+
+**Workflow:**
+1. Inspect the supplied export and identify what's present: issue IDs, statuses, priorities, assignees, labels, cycles, dates, projects.
+2. State any missing fields or ambiguous policies — don't infer them.
+3. Produce one or both of:
+   - a **Markdown triage or planning report** with rationale and next actions;
+   - **draft update payloads** (issue body / comment text) for the user to paste into Linear manually.
+
+**Hard rules:**
+- Never request credentials or ask the user to configure a remote connection. If MCP isn't there, fall back — don't push.
+- Never claim that the assistant can read or change the live Linear workspace in this mode. State clearly: "Based on the export you provided, here is the plan; apply manually or reconnect MCP for live edits."
+- Keep the same triage, prioritization, and label discipline as the live-MCP workflow — only the execution channel is different.
+
 ## Troubleshooting
 
 - Authentication: Clear browser cookies, re-run OAuth, verify workspace permissions, ensure API access is enabled.

@@ -106,6 +106,21 @@ auto-loads the pointer, and the agent knows to consult the index.
 
 To skip the auto-install: `MAVIS_KNOWLEDGE_SKIP_INSTALL=1 mavis-knowledge ...`
 
+## `knowledge --compact` — re-hydrate after a context compaction
+
+When the context window is compacted, the agent silently loses part of its working memory (open files, recent decisions, live state). Run `knowledge --compact` to recover — either when the user says so, or automatically as the FIRST step the moment a session resumes from a compaction/summary.
+
+This is RECOVERY, not a cold start — it resumes where work left off rather than re-onboarding from scratch:
+
+1. Read **HANDOFF.md** first (and `AGENTS.md` if present) — the anchor for the current task, what's done, what's next, and which files were in play.
+2. Re-read all the files that were active before the compaction — the touched code, the relevant LLD/HLD, and any drafts — in parallel (one reader agent per file/area) so it's fast, not serial.
+3. Re-verify live state that may have moved during the gap: active MRs/PRs, build status, any running jobs — don't trust the pre-compaction snapshot.
+4. Refresh the `mavis-knowledge` index if it looks stale (`mavis-knowledge status` first, then `refresh` if needed).
+
+Difference from the full bootstrap on session start: `--compact` is anchored on HANDOFF.md and the files already in play (resume), whereas a cold-start bootstrap is a fresh first-load of a brand-new task (onboard). Use `--compact` after a compaction; use the cold-start flow when starting genuinely new work.
+
+**When to run automatically:** the first user-visible action of any resumed session (after the `<system-reminder>` about compaction, if present) should be `knowledge --compact` before answering anything substantive. This is cheap (a few `Read` calls) and prevents the agent from acting on a stale view of the world.
+
 ## Index a project
 
 ```sh
