@@ -104,10 +104,11 @@ opencode run --model opencode/big-pickle --pure --format json "Hello"
 
 1. **`--file` is array-typed** → if you use `opencode run --file PATH "prompt"`, the prompt is absorbed as a file path. Always put the prompt FIRST, or use `--file=PATH` with `=`. The wrapper reads the file content into the prompt and passes it as the first positional, so this is handled correctly. **[PROVEN]**
 2. **`opencode run --attach http://localhost:4096` may produce no visible reply** in some races — prefer the HTTP API directly. The wrapper does not use `--attach`. **[UNVERIFIED live, observed once]**
-3. **First call after cold start can flake** with `database is locked` or empty stdout under concurrent load. The wrapper retries by re-running the panel once; for solo, the user should retry. **[PROVEN]**
+3. **First call after cold start can flake** with `database is locked` or empty stdout under concurrent load. The wrapper auto-retries once with 3s backoff (disable with `--no-retry`). **[PROVEN]**
 4. **`opencode models` is unreliable under concurrent load** — multiple parallel `opencode models` calls can return empty. The wrapper uses a soft check (warn, don't fail) so the actual `opencode run` surfaces the real error if a model is genuinely invalid. **[PROVEN]**
 5. **`opencode run` exits non-zero** on model failure, refusal, or no text. Check `$?` in CI. The wrapper reports this as a non-`ok` result in the panel JSON.
 6. **`--pure` is the only flag you really need** for consults. `--auto` and `--no-pure` are escape hatches for cases where the model genuinely needs to read or write.
+7. **macOS without `gtimeout` = NO timeout on a naive `run()` wrapper.** This was the cause of the 14-min "0 bytes" panel hang. `timeout` is a Linux command; macOS doesn't ship it. `gtimeout` (coreutils via brew) is sometimes installed, often not. The wrappers now use **in-script polling + kill -TERM/-KILL** so the timeout is enforced regardless of platform. **Do not reintroduce a `timeout`/`gtimeout` wrapper** — see section 8 (Fail-safe behavior). **[PROVEN — production incident 2026-08-13]**
 
 ## 7. Auth / scheduling
 
@@ -115,7 +116,64 @@ opencode run --model opencode/big-pickle --pure --format json "Hello"
 - **Background `opencode serve`** for repeated runs: `opencode serve --port 4096 --hostname 127.0.0.1 &`, then `opencode run --attach http://localhost:4096 "..."`. Avoids cold-boot per call. The wrapper does NOT use `serve` (it shells out to `run` directly); if you have a long pipeline, start `serve` once and drive the HTTP API directly.
 - **Scheduling:** a cron pipeline that calls the wrapper needs no auth refresh (local free models). If you mix in OpenAI/MiniMax, you need API keys stable in the env.
 
-## 8. The model-existence check — why it's soft
+## 8. Fail-safe behavior (the consult is fail-safe, not the model)
+
+The single biggest failure mode is **one stuck model taking down the whole consult** — `--variant max` on a 5000-line prompt can think for 10+ minutes, and a missing `gtimeout` on macOS can silently drop the wrapper's timeout. That combination caused a 14-minute hang with 0 bytes of output in production. The wrappers are now designed so that can't happen.
+
+**Both wrappers** (`consult-kiro.sh`, `consult-mmx.sh`) implement:
+
+### Hard timeout (always enforced)
+- **Mechanism**: in-script polling loop (3s interval) that watches the child PID via `kill -0`, plus a `kill -TERM` followed 2s later by `kill -KILL`. **No external `timeout`/`gtimeout` dependency** — works on macOS, Linux, anywhere bash + standard unix tools are available.
+- **Default**: 420s wall clock. Override with `--timeout <s>`. The polling interval adds at most ~3s of overshoot.
+- **Why the old `run()` wrapper was wrong**: it did
+  ```bash
+  run() {
+    if   command -v timeout  >/dev/null 2>&1; then timeout  "$TIMEOUT" "$@"
+    elif command -v gtimeout >/dev/null 2>&1; then gtimeout "$TIMEOUT" "$@"
+    else "$@"; fi   # <-- silent no-op on macOS without gtimeout
+  }
+  ```
+  On macOS without `gtimeout` (coreutils via brew; not always installed), the timeout was silently dropped, and `--variant max` would run until the user killed it. The 14-min hang is this bug.
+
+### Idle timeout (catches "started but stalled")
+- **Mechanism**: polls the output file's byte count every 3s. Once the file has ≥ 50 bytes (the first non-trivial output has been seen), a timer starts; if no new bytes arrive for `--idle-timeout` seconds, the process is killed.
+- **Default**: 90s. Override with `--idle-timeout <s>`. Set 0 to disable.
+- **Why it only fires AFTER first output**: `--variant max` can legitimately spend minutes "thinking" before producing any text. Killing during the thinking phase would be a false positive. The hard timeout catches the never-output case; the idle timeout catches the started-but-stalled case.
+
+### One-shot transient retry
+- **Mechanism**: on empty answer, check stderr for known transient patterns. If matched (or empty stderr with rc=0), sleep 3s and retry once.
+- **Patterns detected**: `database is locked`, `database.*lock`, `temporarily`, `try again`, `unavailable`, `connection reset`, `empty.*response`, empty-stderr-with-rc=0 (cold-start flake).
+- **Disable** with `--no-retry`.
+
+### Truncation marker
+- If a process is killed mid-answer, the partial answer is returned with a trailing marker:
+  ```
+  [truncated: hard-timeout at 423s; partial answer above]
+  ```
+  Claude can see the answer is incomplete and either re-asks with a shorter prompt or a lower variant, or trusts the partial.
+
+### Exit codes
+| Code | Meaning |
+|---|---|
+| 0 | ok |
+| 124 | hard or idle timeout (standard `timeout` rc) |
+| 3 | empty answer after retry (non-transient) |
+| 1+ | preserved from the underlying process |
+
+### Partial-success return (panel/two-source)
+- `opencode-panel.sh` and `two-source-consult.sh` ALWAYS emit a JSON envelope with whatever survived, even if N-1 models failed. Each result carries `"killed": null | "hard" | "idle"` and the envelope has a `meta` block:
+  ```json
+  "meta": {"ok_count": 2, "total": 4, "min_success": 2, "degraded": false}
+  ```
+- `meta.degraded: true` is set when `ok_count < min_success` (panel default 2, two-source default 1). A stderr warning also fires. **The JSON is still emitted** — Claude should still attempt reconciliation from the survivors, but flag the degraded coverage.
+
+### Why this design
+- **Always emit** is the right default for a consult. The cost of a false negative (silently losing the surviving answers) is much higher than the cost of a degraded-coverage warning that Claude might have to acknowledge.
+- **Hard + idle, not one or the other**: hard catches "never started", idle catches "started but stalled". Together they cover the two distinct stuck-model failure modes.
+- **One retry, not more**: cold-start flakes (the common case) clear in one retry. More retries waste budget on the rare hard failures.
+- **In-script polling, not `timeout`**: the platform-portability wins, and the polling loop doubles as the idle-detector — one mechanism, two jobs.
+
+## 9. The model-existence check — why it's soft
 
 `consult-kiro.sh` runs:
 
@@ -129,7 +187,7 @@ fi
 
 This is a soft check — it warns but proceeds. Why? Because under concurrent load (panel mode runs N `opencode models` calls in parallel), the output can be empty or slow. The actual `opencode run` will error clearly if the model is invalid, and that error gets captured in the panel's `error` field.
 
-## 9. Panel JSON envelope — schema
+## 10. Panel JSON envelope — schema
 
 `opencode-panel.sh` emits this on stdout:
 
@@ -143,24 +201,31 @@ This is a soft check — it warns but proceeds. Why? Because under concurrent lo
       "key_points": ["first 3-5 non-trivial lines of the answer"],
       "ok":         true,
       "error":      null,
-      "time_s":     4
+      "time_s":     4,
+      "killed":     null
     },
     {
       "model":      "opencode/deepseek-v4-flash-free",
       "answer":     "",
       "key_points": [],
       "ok":         false,
-      "error":      "consult-kiro: no usable answer from ... after 0s (rc=1).",
-      "time_s":     0
+      "error":      "consult-kiro: no usable answer from ... after 3s (rc=1).",
+      "time_s":     0,
+      "killed":     null
     }
   ],
-  "failed":   ["opencode/deepseek-v4-flash-free"]
+  "failed":   ["opencode/deepseek-v4-flash-free"],
+  "meta":     {"ok_count": 3, "total": 4, "min_success": 2, "degraded": false}
 }
 ```
 
 Pass this to Claude (your own session) and ask for reconciliation: consensus, disagreements (who said what, who's more convincing), unique insights, recommendation. Add your own (Claude's) take on top.
 
-## 10. mmx-cli — second source (cross-tool consult)
+**On `meta.degraded`**: if true, the surviving answers are still usable but the coverage is thinner than the threshold. Surface this in the reconciliation ("only 1 of 4 models answered; treat as a sanity check, not a full panel review").
+
+**On `killed`**: when a model was killed by the fail-safe timeout, `killed` is `"hard"` or `"idle"`, and the answer is either empty (killed before any output) or partial (killed mid-answer with a truncation marker). The `time_s` is close to the timeout cap.
+
+## 11. mmx-cli — second source (cross-tool consult)
 
 `mmx-cli` is the official MiniMax platform CLI — a separate runner that exposes the same MiniMax model family through a completely different stack. Combining it with OpenCode gives you **cross-tool diversity**, not just cross-model. Verified on this machine: `mmx 1.0.18` at `/opt/homebrew/bin/mmx`, authenticated via `mmx auth login --api-key ...`.
 
@@ -238,7 +303,8 @@ M2-her                    # creative / character model
       "answer": "Go, because maintainability matters most here: ...",
       "ok":     true,
       "error":  null,
-      "time_s": 14
+      "time_s": 14,
+      "killed": null
     },
     {
       "name":   "mmx",
@@ -246,15 +312,17 @@ M2-her                    # creative / character model
       "answer": "Pick: **Go**.\nMain reason: **Maintenance velocity** — ...",
       "ok":     true,
       "error":  null,
-      "time_s": 5
+      "time_s": 5,
+      "killed": null
     }
-  ]
+  ],
+  "meta": {"ok_count": 2, "total": 2, "min_success": 1, "degraded": false}
 }
 ```
 
-Pass this to Claude for reconciliation — same as the 4-model panel.
+Pass this to Claude for reconciliation — same as the 4-model panel. `meta.degraded: true` means one or both sources failed; still usable but flag the degraded coverage.
 
-## 11. Source map
+## 12. Source map
 
 | Source | Type | Date | Key insight |
 |---|---|---|---|
@@ -265,3 +333,6 @@ Pass this to Claude for reconciliation — same as the 4-model panel.
 | `opencode models` | Local binary | 2026-08-13 | Currently available models on this machine |
 | Live panel runs (4 free models in parallel) | Empirical | 2026-08-13 | All 4 succeed in 4-7s each at `--variant max` |
 | Live two-source run (gpt-5 + MiniMax-M3, Go-vs-Rust) | Empirical | 2026-08-13 | Both succeed, 14s + 5s, both picked Go with different framings |
+| Fail-safe test: 4-model panel with 2 bogus models | Empirical | 2026-08-13 | 2 ok + 2 failed in 9s + 3s; partial JSON envelope emitted; `meta.degraded: true` set |
+| Fail-safe test: panel with `--timeout 3` (forces hard kill) | Empirical | 2026-08-13 | 2 models killed at 3-5s; `killed: "hard"` set; panel returns in 14s wall (not 14 min) |
+| Fail-safe test: two-source with bogus OC model | Empirical | 2026-08-13 | 1 ok + 1 failed in 7s + 3s; partial envelope; meta.ok_count=1 |

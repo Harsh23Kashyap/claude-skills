@@ -31,7 +31,11 @@ If the input is `help` or `--help`, print this and stop:
     --model <id>           one model instead of the panel
     --models a,b,c         change panel membership
     --variant <lvl>        minimal | low | medium | high | max   [max]
-    --timeout <s>          per-model cap  [420]
+    --timeout <s>          per-model hard wall-clock cap  [420]  ALWAYS enforced
+    --idle-timeout <s>     kill if no new output for N seconds AFTER first chunk
+                           (panel: [90], two-source: [90]; 0 disables)
+    --min-success <n>      min ok_count before warning  (panel: [2], two-source: [1])
+    --no-retry             don't auto-retry on transient failures (default: 1 retry)
     --auto                 auto-approve non-denied permissions (rarely needed)
     --thinking             include thinking blocks in output
     --file <path>          read prompt from a file
@@ -60,10 +64,23 @@ models  = opencode/big-pickle · opencode/deepseek-v4-flash-free
 variant = max
 trust   = read-only   (`--pure` flag — no plugins, no MCP, no shell)
 runner  = scripts/opencode-panel.sh — parallel `opencode run` per model
-timeout = 420s / model  (max variant is slow; budget 2-5 min per model on premium)
+timeout = 420s hard + 90s idle / model   (always enforced; see Fail-safe)
+min_success = 2  (warn on degraded coverage, but still emit partial JSON)
 ```
 
 Whenever the user asks to consult, **launch the panel via the bundled `opencode-panel.sh`** — do not run the four models one-by-one in the foreground. (max variant can take 1-3 min/model — serial would block the session.)
+
+## Fail-safe behavior (the consult is fail-safe, not the model)
+
+The single biggest failure mode is **one stuck model taking down the whole consult**: `--variant max` on a 5000-line prompt can think for 10+ minutes, and a missing `gtimeout` on macOS can silently drop the wrapper's timeout — that's how a single consult became a 14-min hang with 0 bytes of output. The skill is now structured so that can't happen again:
+
+- **Hard timeout ALWAYS enforced**, regardless of platform. Both wrappers (`consult-kiro.sh`, `consult-mmx.sh`) use in-script polling + `kill -TERM` then `kill -KILL` — no `timeout`/`gtimeout` dependency. Default 420s; override with `--timeout <s>`.
+- **Idle timeout fires only AFTER first non-trivial output** (≥ 50 bytes). This is the "started but stalled" failure mode, distinct from "never started". A `max`-variant thinking phase is NOT killed by the idle timeout — the hard timeout catches that. Default 90s; override with `--idle-timeout <s>` (set 0 to disable).
+- **One-shot retry on transient failures**: `database is locked`, empty answer with no stderr, `temporarily unavailable`, `connection reset`. 3s backoff. Disable with `--no-retry`. (Cold-start flakes are common and the retry almost always succeeds.)
+- **Truncation marker** on killed-mid-answer: a partial answer is returned with a trailing `[truncated: hard-timeout at Ns; partial answer above]` marker so Claude can see the answer is incomplete.
+- **Exit codes**: `0` ok, `124` timeout (hard or idle), `3` empty answer.
+- **Partial-success return**: `opencode-panel.sh` and `two-source-consult.sh` ALWAYS emit a JSON envelope with whatever survived, even if N-1 models failed. The envelope's `meta` block reports `ok_count`, `total`, `min_success`, and `degraded` (true if `ok_count < min_success`). Claude should still attempt a partial reconciliation but flag the degraded coverage in its synthesis.
+- **Killed marker per result**: each result carries `"killed": null | "hard" | "idle"` so Claude can see exactly which model was timed out vs. genuinely failed.
 
 > **MANDATORY (user rule).** Whenever the user asks to consult — "consult kiro", "second opinion", "ask opencode", "what does another model think", "have opencode review this", or any equivalent — run the **full 4-model panel in parallel via `opencode-panel.sh`** (`scripts/opencode-panel.sh`: `opencode/big-pickle`, `opencode/deepseek-v4-flash-free`, `opencode/hy3-free`, `opencode/mimo-v2.5-free`). Never satisfy such a request with a single model or a serial/foreground run. The only exception is when the user *explicitly* names a single model or asks for `--quick`/`--solo` in that same request — an unqualified "consult kiro" always spawns all four.
 
@@ -98,10 +115,12 @@ Run `scripts/opencode-panel.sh` with the same prompt — it spawns one `opencode
 {
   "models":   ["opencode/big-pickle", "opencode/deepseek-v4-flash-free", ...],
   "results":  [
-    {"model": "...", "answer": "the model text", "key_points": ["...","..."], "ok": true,  "error": null,  "time_s": 4},
-    {"model": "...", "answer": "",          "key_points": [],         "ok": false, "error": "...","time_s": 1}
+    {"model": "...", "answer": "the model text", "key_points": ["...","..."], "ok": true,  "error": null,   "time_s": 4,  "killed": null},
+    {"model": "...", "answer": "",          "key_points": [],         "ok": false, "error": "...",  "time_s": 1,  "killed": null},
+    {"model": "...", "answer": "partial…",  "key_points": [],         "ok": true,  "error": null,   "time_s": 420,"killed": "hard"}
   ],
-  "failed":   ["..."]
+  "failed":   ["..."],
+  "meta":     {"ok_count": 2, "total": 4, "min_success": 2, "degraded": false}
 }
 ```
 
@@ -138,9 +157,10 @@ JSON envelope shape:
 ```json
 {
   "sources": [
-    {"name": "opencode", "model": "openai/gpt-5", "answer": "...", "ok": true, "error": null, "time_s": 14},
-    {"name": "mmx",      "model": "MiniMax-M3",   "answer": "...", "ok": true, "error": null, "time_s":  5}
-  ]
+    {"name": "opencode", "model": "openai/gpt-5", "answer": "...", "ok": true, "error": null, "time_s": 14, "killed": null},
+    {"name": "mmx",      "model": "MiniMax-M3",   "answer": "...", "ok": true, "error": null, "time_s":  5, "killed": null}
+  ],
+  "meta": {"ok_count": 2, "total": 2, "min_success": 1, "degraded": false}
 }
 ```
 
@@ -213,7 +233,10 @@ Panel is the default; these tune it or drop to a single model:
 - **`--model <id>`** — one model instead of the panel. Aliases above.
 - **`--models a,b,c`** — override the panel membership (default `opencode/big-pickle,opencode/deepseek-v4-flash-free,opencode/hy3-free,opencode/mimo-v2.5-free`).
 - **`--variant minimal|low|medium|high|max`** — reasoning depth (**default `max`**; drop to `low`/`medium` only for a quick gut check).
-- **`--timeout <s>`** — per-model cap (default 420; raise for `max` variant).
+- **`--timeout <s>`** — per-model hard wall-clock cap (default 420; ALWAYS enforced via in-script polling + kill -TERM/-KILL, no external `timeout`/`gtimeout` needed).
+- **`--idle-timeout <s>`** — kill if no new output bytes for this many seconds AFTER the first chunk (default 90; 0 disables). Catches "started but stalled".
+- **`--min-success <n>`** — minimum successful answers before the panel stops warning (panel default 2, two-source default 1). Always emits JSON either way; sets `meta.degraded: true` when below threshold.
+- **`--no-retry`** — disable the 1-shot retry on transient failures (`database is locked`, empty answer, connection reset).
 - **`--pure` / `--no-pure`** — run without external plugins (default `--pure` for read-only safety).
 - **`--auto`** — auto-approve non-denied permissions.
 - **`--thinking`** — include thinking blocks in output.
@@ -266,7 +289,7 @@ bash "$SK/consult-kiro.sh" --model opencode/big-pickle --variant low \
 - **OpenCode is stateless & isolated** — no session history, no MCP, no files unless you read them into the prompt via `--file`. Always put context in the prompt.
 - **Claude stays primary.** Always add your own synthesis and recommendation on top; attribute OpenCode's view clearly; never silently adopt it.
 - **Costs credits + time** (for non-free models). Local OpenCode free models (big-pickle, deepseek-v4-flash-free, hy3-free, mimo-v2.5-free) are free and fast. OpenAI/MiniMax-non-Mavis models need API keys + credit. A max-variant premium panel is the priciest combo — consult where independence genuinely helps, not by reflex.
-- **If a consult fails/stalls** (`database is locked`, timeout, empty answer), retry once. If it still fails, surface the error to the user and either drop the failing model or fall back to single-model. `opencode run` may transiently fail under concurrent load (the panel script runs N in parallel; first run after cold start may flake).
+- **If a consult fails/stalls** (`database is locked`, timeout, empty answer), the wrapper retries once automatically (3s backoff). If it still fails, the panel still emits a JSON envelope with the surviving answers and a `meta.degraded: true` flag — Claude can still reconcile from what survived. `opencode run` may transiently fail under concurrent load (the panel script runs N in parallel; first run after cold start may flake); the in-script retry handles most of this.
 - **Privacy — sensitive internal artifacts.** The local OpenCode free models are Mavis-managed; the OpenAI models route through OpenAI's servers. For **confidential internal code, unreleased designs, security details, or anything PII/ITAR**, prefer **Mavis/M2.x models only** (the local free models) and say so; never put secrets/credentials in a prompt regardless of model; when unsure whether an artifact is sensitive, default to Mavis-local and flag it to the user.
 - **Requires `opencode` binary at `/Users/harshkashyap/.opencode/bin/opencode`** (v1.18.11+). Verify with `opencode --version`. Run `$OC models` to list available models on this machine.
 - **CLI quirk to remember:** `--file` is array-typed; the wrapper reads the file into the prompt and passes the prompt as the first positional, so this is handled correctly.
