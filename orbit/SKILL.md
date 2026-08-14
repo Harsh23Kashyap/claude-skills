@@ -1,6 +1,6 @@
 ---
 name: orbit
-description: Personal cadence and outreach helper for the owners professional graph. Use when the owner runs /orbit or asks to grow, tend, or follow up on their network in the usual way. Flags. --connect queues fresh outreach to target orgs with owner-voice notes and pacing. --message follows up with recently added contacts in the owners voice as split chat bubbles. --scan previews targets or recent adds without acting. --status checks remaining limits. Reads the owners voice profile, verifies each target, paces every action, and never sounds like it wants a referral. Private, owner-only, not for shared or team artifacts.
+description: Personal cadence and outreach helper for the owners professional graph (LinkedIn + WhatsApp). Use when the owner runs /orbit or asks to grow, tend, or follow up on their network, or to clean up WhatsApp business spammers. Flags. --connect queues fresh outreach to target orgs with owner-voice notes and pacing. --message follows up with recently added contacts in the owners voice as split chat bubbles. --whatsapp-cleanup scans WhatsApp Web, identifies business accounts, and blocks them only after explicit owner approval. --scan previews targets or recent adds without acting. --status checks remaining limits. Reads the owners voice profile, verifies each target, paces every action, and never sounds like it wants a referral. Private, owner-only, not for shared or team artifacts.
 ---
 
 # orbit
@@ -15,7 +15,8 @@ This skill is owner-only and must never be described, exported, or referenced in
 /orbit --connect [companies...] [--degree 2,3] [--per N] [--cap N] [--region us,in]
 /orbit --message [--count N] [--voice]        # follow up with recent connections
 /orbit --cleanup [--since YYYY-MM] [--scan]   # review stale threads: 1 follow-up or remove
-/orbit --scan --connect | --scan --message    # preview only, send nothing
+/orbit --whatsapp-cleanup [--scan]            # identify + block WhatsApp business accounts (gate: YES/NO)
+/orbit --scan --connect | --scan --message | --scan --whatsapp-cleanup
 /orbit --status                               # check sent-invite state / limits
 /orbit help
 ```
@@ -43,6 +44,12 @@ FLAGS
                      shows the candidate list and waits for approval before any send/remove.
   --scan             preview mode. do everything up to sending, then show who WOULD be
                      contacted and the drafted text. sends nothing. use to check tone first.
+                     for --whatsapp-cleanup, --scan runs the identification pass and shows
+                     the candidate list with evidence, blocks nothing.
+  --whatsapp-cleanup  identify business accounts in WhatsApp Web and block them. never
+                     blocks a single account before the owner says YES at the start of the
+                     run (HARD confirmation gate). full workflow in
+                     references/whatsapp-cleanup.md.
   --status           open the sent-invitations page, report pending count + recent sends.
   help               show this.
 
@@ -63,10 +70,18 @@ OPTIONS (with --cleanup)
                      send nothing and remove nothing (this is the default-safe behaviour;
                      --cleanup ALWAYS asks for approval even without --scan).
 
+OPTIONS (with --whatsapp-cleanup)
+  --scan             preview only. identify business accounts, show the candidate list
+                     with evidence, block nothing. with this flag, no destructive action
+                     is ever taken. without it, the run still requires an explicit YES
+                     at the confirmation gate before any block.
+
 EXAMPLES
   /orbit --connect Stripe Databricks --per 4 --cap 20 --region us,in
   /orbit --message --count 10
   /orbit --cleanup --since 2025-08
+  /orbit --scan --whatsapp-cleanup
+  /orbit --whatsapp-cleanup
   /orbit --scan --message
   /orbit --status
 
@@ -74,6 +89,7 @@ NOTES
   targets + exclusions        references/company-list.md  (Apple, Amazon/AWS excluded)
   known failures + fixes      references/failures-and-fixes.md  (read before acting)
   voice + templates           references/voice-and-messages.md
+  WhatsApp cleanup workflow   references/whatsapp-cleanup.md  (full mode spec)
 ```
 
 ## Golden rules (learned the hard way)
@@ -204,6 +220,53 @@ Flag (needs your eyes)
 
 Read `references/failures-and-fixes.md` before acting. Messaging-list scraping and read-receipt detection selectors get appended there as we learn them.
 
+## Mode: --whatsapp-cleanup (block WhatsApp business accounts)
+
+Goal. Walk WhatsApp Web chats top to bottom, identify WhatsApp Business accounts, and block them. The mode has a HARD confirmation gate: no account is ever blocked before the owner says YES at the start of the run. Full workflow, safety rules, and edge cases live in `references/whatsapp-cleanup.md` — read that file before the first action of any run.
+
+Confirmation gate (HARD precondition, never skip):
+1. Open `https://web.whatsapp.com`. If a QR code is visible, tell the owner to scan it with their phone. Do NOT try to scan it yourself. If the authenticated chat list is already visible (e.g., the owner was previously logged in this browser), skip straight to step 3.
+2. If a QR scan was needed, wait for the authenticated chat list to render.
+3. STOP. Ask the owner: "WhatsApp Web is logged in. Ready to start scanning and blocking business accounts?"
+4. Do nothing further until the owner replies with one of: yes, go, start, proceed, continue. If they say anything else, do NOT begin — offer to re-run with `--scan` for a preview pass instead, and wait.
+5. Only then begin the scan-and-block loop. The gate applies regardless of whether `--scan` is set; `--scan` only changes what happens after the gate.
+
+Identification (MUST, not optional):
+- A chat qualifies ONLY when the profile clearly shows it is a WhatsApp Business account: the "Business account" label, a business category, a business description, or business metadata.
+- Skip on company name / logo / promotional content / verified-looking name / "your credit card payment is due" alone. Skip banks too — banks are NOT an exception, but a personal account belonging to a bank employee is not a business account.
+- Skip-by-name at the chat-list level (do not even open): card discussion / card genius / card discussions groups, trading miles groups, any group whose name combines `credit card` / `miles` / `rewards` / `loyalty` with a discussion/community/trading keyword, and any finance-community group (invest / trading / stocks / forex / crypto + community/discussion). These are personal-interest groups, not business accounts; opening them wastes 4-6 tool calls per row. Full pattern list + extension rule in `references/whatsapp-cleanup.md` rule #6.
+- Whitelisted good businesses (skip at row level, do not open): CRED, Amazon IN / Amazon India / Amazon Pay. These are useful services the owner wants to keep even though they look like businesses. Skip with `Skipped (good business: <name>)`. Whitelist in `references/whatsapp-cleanup.md` rule #7.
+- OTP / real-transaction check (open, read last 5-10 messages, then decide): if the chat contains real OTPs (4-8 digit codes), transaction alerts (Rs XXX debited/credited), delivery / order confirmations, EMI / mandate alerts, statement / e-bill notices, or KYC update prompts, skip it. Real account activity outweighs spam. Marketing-only chats (offers / pre-approvals / coupons / "apply now") proceed to block. Mixed (real + marketing) -> skip. This is a per-message safety net, NOT a bank whitelist; banks that only send marketing are still processed. Full examples + non-real list in `references/whatsapp-cleanup.md` rule #7.
+- When uncertain, SKIP. Never guess.
+
+Block workflow per candidate:
+1. Open the chat. Open the contact / business profile. Verify the profile is the same sender.
+2. Inspect the DOM before every click. Use `getByRole` / `getByText` / `aria-label`. Verify the control's visible text or accessible name matches the intended action. If a "Block" control cannot be reliably identified, stop that account and record it as an error.
+3. Click Block. If WhatsApp presents a reason dialog, look for "Didn't sign up" / "I didn't sign up" / an equivalent option and select it ONLY when the UI clearly provides it. Do not invent a reason.
+4. Wait for the action to complete. Verify the UI indicates the account is now blocked. If success is not verifiable, record as uncertain/error and continue safely.
+5. Never click "Delete chat" unless it is part of the blocking UI and the owner asked for deletion. The primary action is BLOCKING.
+
+Discovery + pacing:
+- Scroll the chat list top to bottom. Process all chats, not only unread. A business may have an old message in the list.
+- Track processed business identifiers in a local set; never block the same business twice in one run.
+- Use odd-interval brakes. After navigation, profile open, scroll, block, or return: wait for the UI to settle. If WhatsApp shows a warning, rate-limit message, CAPTCHA, or unexpected verification: STOP immediately and report. Do not bypass.
+
+Session safety (never):
+- log out, delete the account, delete chats, delete contacts, send messages, reply to messages, mark messages as read intentionally, change settings, change privacy, modify the profile, remove linked devices, export or upload anything, or send data outside the local browser session.
+
+With `--scan`: do the identification pass, report the candidate list with evidence per account (display name, business-status evidence, proposed action), block nothing, exit. The owner reviews the list, then re-runs without `--scan` to actually block.
+
+Local progress summary (kept in this session only, never transmitted):
+```
+Processed: 42
+Business accounts found: 17
+Blocked: 15
+Skipped (not a business): 25
+Errors: 2
+```
+
+After every run, append any new UI traps to `references/failures-and-fixes.md` so the next run avoids them. That file is the whole point of this skill getting better over time.
+
 ## Mode: --scan
 
 Do everything up to the point of sending. Return the list of people who WOULD be contacted plus the drafted note or messages. Send nothing. Use this to let the owner check tone and targets first. For `--cleanup`, `--scan` produces the candidate list without ever sending or removing.
@@ -214,10 +277,11 @@ Open `https://www.linkedin.com/mynetwork/invitation-manager/sent/` and report th
 
 ## After a run
 
-Report a compact table: who, how many notes/bubbles, any not-found or send-failed, and whether the weekly banner appeared. If any new failure mode showed up, append it to `references/failures-and-fixes.md` so the next run avoids it. That file is the whole point of this skill getting better over time.
+Report in the per-mode format (each mode section has its own progress + final-summary shape). Mention anything that did not send, anything that errored, and any warning / rate-limit / blocking dialog the UI showed. If any new failure mode showed up, append it to `references/failures-and-fixes.md` under the matching section so the next run avoids it. That file is the whole point of this skill getting better over time.
 
 ## Reference files
 
 - `references/company-list.md` - the full target company list with tags and exclusions.
 - `references/failures-and-fixes.md` - every browser and flow failure we hit and the fix. Read before acting.
 - `references/voice-and-messages.md` - voice rules, connection-note templates, and the split-bubble message format.
+- `references/whatsapp-cleanup.md` - full `--whatsapp-cleanup` workflow, safety rules, identification rules, and edge cases. Read before the first action of any whatsapp run.
